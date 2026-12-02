@@ -1,0 +1,512 @@
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+// ==========================================
+// 1. CẤU HÌNH CÁ NHÂN & NGƯỜI HỌC
+// ==========================================
+
+model LearnerProfile {
+  id          String   @id @default(cuid())
+  displayName String   @default("Người học")
+  avatarUrl   String?
+  targetLevel String   @default("HSK1")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  settings         UserSettings?
+  dailyGoal        DailyGoal?
+  lessonProgress   LessonProgress[]
+  flashcards       Flashcard[]
+  flashcardReviews FlashcardReview[]
+  studySessions    StudySession[]
+  dailyActivities  DailyActivity[]
+  examAttempts     ExamAttempt[]
+  conversations    ConversationSession[]
+  exerciseAttempts ExerciseAttempt[]
+  milestones       LearningMilestone[]
+}
+
+model UserSettings {
+  id               String         @id @default(cuid())
+  learnerProfileId String         @unique
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+
+  theme              String   @default("system")
+  chineseFontSize    String   @default("normal")
+  showPinyinDefault  Boolean  @default(true)
+  showMeaningDefault Boolean  @default(true)
+  autoPlayAudio      Boolean  @default(true)
+  audioPlaybackRate  Float    @default(1.0)
+  preferredVoice     String   @default("zh-CN")
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model DailyGoal {
+  id               String         @id @default(cuid())
+  learnerProfileId String         @unique
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+
+  targetMinutes     Int      @default(15)
+  targetCardsReview Int      @default(20)
+  targetLessons     Int      @default(1)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+// ==========================================
+// 2. GIÁO TRÌNH & BÀI HỌC
+// ==========================================
+
+model Curriculum {
+  id          String        @id @default(cuid())
+  code        String        @unique
+  title       String
+  description String?
+  version     String        @default("HSK3.0")
+  isActive    Boolean       @default(true)
+  levels      CourseLevel[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model CourseLevel {
+  id           String     @id @default(cuid())
+  curriculumId String
+  curriculum   Curriculum @relation(fields: [curriculumId], references: [id], onDelete: Cascade)
+  code         String     @unique
+  title        String
+  description  String?
+  orderIndex   Int
+  modules      Module[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([curriculumId, orderIndex])
+}
+
+model Module {
+  id            String      @id @default(cuid())
+  courseLevelId String
+  courseLevel   CourseLevel @relation(fields: [courseLevelId], references: [id], onDelete: Cascade)
+  code          String      @unique
+  title         String
+  description   String?
+  orderIndex    Int
+  lessons       Lesson[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([courseLevelId, orderIndex])
+}
+
+model Lesson {
+  id                String  @id @default(cuid())
+  moduleId          String
+  module            Module  @relation(fields: [moduleId], references: [id], onDelete: Cascade)
+  code              String  @unique
+  title             String
+  description       String?
+  estimatedMinutes  Int     @default(15)
+  orderIndex        Int
+  isUnlockedDefault Boolean @default(false)
+
+  sections      LessonSection[]
+  exercises     Exercise[]
+  progress      LessonProgress[]
+  grammarPoints GrammarPoint[]
+  vocabularies  Vocabulary[]
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@index([moduleId, orderIndex])
+}
+
+model LessonSection {
+  id          String   @id @default(cuid())
+  lessonId    String
+  lesson      Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  title       String
+  sectionType String
+  contentJson String
+  orderIndex  Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([lessonId, orderIndex])
+}
+
+model LessonProgress {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  lessonId         String
+  lesson           Lesson         @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  status            String    @default("LOCKED")
+  completedSections Int       @default(0)
+  totalSections     Int       @default(0)
+  scorePercent      Float?
+  lastStudiedAt     DateTime?
+  completedAt       DateTime?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+
+  @@unique([learnerProfileId, lessonId])
+  @@index([learnerProfileId, status])
+}
+
+// ==========================================
+// 3. THỰC THỂ NGÔN NGỮ
+// ==========================================
+
+model Vocabulary {
+  id                String              @id @default(cuid())
+  lessonId          String?
+  lesson            Lesson?             @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  simplified        String
+  traditional       String?
+  pinyin            String
+  meaningVi         String
+  partOfSpeech      String?
+  hskLevel          String              @default("A0")
+  curriculumVersion String              @default("HSK3.0")
+  audioUrl          String?
+  notes             String?
+  examples          VocabularyExample[]
+  flashcards        Flashcard[]
+  createdAt         DateTime            @default(now())
+  updatedAt         DateTime            @updatedAt
+
+  @@index([simplified])
+  @@index([hskLevel])
+}
+
+model VocabularyExample {
+  id           String     @id @default(cuid())
+  vocabularyId String
+  vocabulary   Vocabulary @relation(fields: [vocabularyId], references: [id], onDelete: Cascade)
+  chineseText  String
+  pinyinText   String
+  meaningVi    String
+  audioUrl     String?
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([vocabularyId])
+}
+
+model GrammarPoint {
+  id             String   @id @default(cuid())
+  lessonId       String?
+  lesson         Lesson?  @relation(fields: [lessonId], references: [id], onDelete: SetNull)
+  code           String   @unique
+  title          String
+  formula        String
+  hskLevel       String   @default("A0")
+  explanationVi  String
+  examplesJson   String
+  commonMistakes String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([hskLevel])
+}
+
+model HanziCharacter {
+  id          String               @id @default(cuid())
+  character   String               @unique
+  pinyin      String
+  strokeCount Int
+  radical     String?
+  meaningVi   String
+  strokeData  StrokeDataReference?
+  createdAt   DateTime             @default(now())
+  updatedAt   DateTime             @updatedAt
+
+  @@index([character])
+}
+
+model StrokeDataReference {
+  id               String         @id @default(cuid())
+  hanziCharacterId String         @unique
+  hanziCharacter   HanziCharacter @relation(fields: [hanziCharacterId], references: [id], onDelete: Cascade)
+  mediansJson      String
+  strokesJson      String
+  strokeOrderList  String
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+}
+
+// ==========================================
+// 4. BÀI TẬP VÀ ĐÁNH GIÁ
+// ==========================================
+
+model Exercise {
+  id            String            @id @default(cuid())
+  lessonId      String
+  lesson        Lesson            @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  exerciseType  String
+  prompt        String
+  promptAudio   String?
+  explanationVi String?
+  orderIndex    Int
+  options       ExerciseOption[]
+  attempts      ExerciseAttempt[]
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  @@index([lessonId, orderIndex])
+}
+
+model ExerciseOption {
+  id         String   @id @default(cuid())
+  exerciseId String
+  exercise   Exercise @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  content    String
+  pinyin     String?
+  audioUrl   String?
+  isCorrect  Boolean  @default(false)
+  orderIndex Int
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([exerciseId])
+}
+
+model ExerciseAttempt {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  exerciseId       String
+  exercise         Exercise       @relation(fields: [exerciseId], references: [id], onDelete: Cascade)
+  selectedOptionId String?
+  userAnswerText   String?
+  isCorrect        Boolean
+  createdAt        DateTime       @default(now())
+
+  @@index([learnerProfileId, exerciseId])
+}
+
+// ==========================================
+// 5. FLASHCARD & SPACED REPETITION (SM-2)
+// ==========================================
+
+model Flashcard {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  vocabularyId     String
+  vocabulary       Vocabulary     @relation(fields: [vocabularyId], references: [id], onDelete: Cascade)
+
+  srsState  SpacedRepetitionState?
+  reviews   FlashcardReview[]
+  createdAt DateTime               @default(now())
+  updatedAt DateTime               @updatedAt
+
+  @@unique([learnerProfileId, vocabularyId])
+}
+
+model SpacedRepetitionState {
+  id          String    @id @default(cuid())
+  flashcardId String    @unique
+  flashcard   Flashcard @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  easeFactor      Float     @default(2.5)
+  intervalDays    Int       @default(0)
+  repetitionCount Int       @default(0)
+  state           String    @default("NEW")
+  nextReviewDate  DateTime  @default(now())
+  lastReviewedAt  DateTime?
+  lastRating      Int?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([nextReviewDate, state])
+}
+
+model FlashcardReview {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  flashcardId      String
+  flashcard        Flashcard      @relation(fields: [flashcardId], references: [id], onDelete: Cascade)
+
+  rating         Int
+  intervalDays   Int
+  easeFactor     Float
+  responseTimeMs Int?
+  reviewedAt     DateTime @default(now())
+
+  @@index([learnerProfileId, reviewedAt])
+}
+
+// ==========================================
+// 6. THI THỬ HSK
+// ==========================================
+
+model Exam {
+  id               String         @id @default(cuid())
+  code             String         @unique
+  title            String
+  hskLevel         String
+  curriculumVer    String         @default("HSK3.0")
+  totalTimeMinutes Int            @default(35)
+  totalQuestions   Int            @default(40)
+  passingScore     Float          @default(120.0)
+  questions        ExamQuestion[]
+  attempts         ExamAttempt[]
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+
+  @@index([hskLevel])
+}
+
+model ExamQuestion {
+  id          String       @id @default(cuid())
+  examId      String
+  exam        Exam         @relation(fields: [examId], references: [id], onDelete: Cascade)
+  section     String
+  questionNum Int
+  promptText  String?
+  promptAudio String?
+  imageUrl    String?
+  points      Float        @default(2.5)
+  options     ExamOption[]
+  answers     ExamAnswer[]
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([examId, section, questionNum])
+}
+
+model ExamOption {
+  id             String       @id @default(cuid())
+  examQuestionId String
+  examQuestion   ExamQuestion @relation(fields: [examQuestionId], references: [id], onDelete: Cascade)
+  optionLabel    String
+  content        String
+  isCorrect      Boolean      @default(false)
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([examQuestionId])
+}
+
+model ExamAttempt {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  examId           String
+  exam             Exam           @relation(fields: [examId], references: [id], onDelete: Cascade)
+
+  mode            String       @default("PRACTICE")
+  listeningScore  Float        @default(0)
+  readingScore    Float        @default(0)
+  writingScore    Float        @default(0)
+  totalScore      Float        @default(0)
+  isPassed        Boolean      @default(false)
+  durationSeconds Int          @default(0)
+  submittedAt     DateTime     @default(now())
+  answers         ExamAnswer[]
+  createdAt       DateTime     @default(now())
+
+  @@index([learnerProfileId, examId])
+}
+
+model ExamAnswer {
+  id               String       @id @default(cuid())
+  examAttemptId    String
+  examAttempt      ExamAttempt  @relation(fields: [examAttemptId], references: [id], onDelete: Cascade)
+  examQuestionId   String
+  examQuestion     ExamQuestion @relation(fields: [examQuestionId], references: [id], onDelete: Cascade)
+  selectedOptionId String?
+  userAnswerText   String?
+  isCorrect        Boolean      @default(false)
+  createdAt        DateTime     @default(now())
+
+  @@index([examAttemptId])
+}
+
+// ==========================================
+// 7. HỘI THOẠI AI
+// ==========================================
+
+model ConversationSession {
+  id               String                @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile        @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  scenarioCode     String
+  title            String
+  targetHskLevel   String                @default("A0")
+  messages         ConversationMessage[]
+  createdAt        DateTime              @default(now())
+  updatedAt        DateTime              @updatedAt
+
+  @@index([learnerProfileId])
+}
+
+model ConversationMessage {
+  id                    String              @id @default(cuid())
+  conversationSessionId String
+  conversationSession   ConversationSession @relation(fields: [conversationSessionId], references: [id], onDelete: Cascade)
+  senderRole            String
+  chineseContent        String
+  pinyinContent         String?
+  meaningVi             String?
+  feedbackVi            String?
+  audioUrl              String?
+  createdAt             DateTime            @default(now())
+
+  @@index([conversationSessionId, createdAt])
+}
+
+// ==========================================
+// 8. TIẾN ĐỘ & THỐNG KÊ
+// ==========================================
+
+model StudySession {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  activityType     String
+  durationMinutes  Float
+  itemsCompleted   Int            @default(0)
+  recordedAt       DateTime       @default(now())
+
+  @@index([learnerProfileId, recordedAt])
+}
+
+model DailyActivity {
+  id                String         @id @default(cuid())
+  learnerProfileId  String
+  learnerProfile    LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  dateString        String
+  totalMinutes      Int            @default(0)
+  lessonsFinished   Int            @default(0)
+  cardsReviewed     Int            @default(0)
+  isStreakQualified Boolean        @default(false)
+  createdAt         DateTime       @default(now())
+  updatedAt         DateTime       @updatedAt
+
+  @@unique([learnerProfileId, dateString])
+  @@index([learnerProfileId, dateString])
+}
+
+model LearningMilestone {
+  id               String         @id @default(cuid())
+  learnerProfileId String
+  learnerProfile   LearnerProfile @relation(fields: [learnerProfileId], references: [id], onDelete: Cascade)
+  milestoneCode    String
+  title            String
+  description      String?
+  achievedAt       DateTime       @default(now())
+
+  @@unique([learnerProfileId, milestoneCode])
+}
