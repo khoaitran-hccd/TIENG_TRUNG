@@ -114,7 +114,55 @@ export class CurriculumService {
       },
     });
 
-    return lesson;
+    if (!lesson) {
+      return null;
+    }
+
+    // Tìm bài học kế tiếp theo đúng thứ tự lộ trình (CourseLevel -> Module -> Lesson)
+    const orderedLessons = await prisma.lesson.findMany({
+      select: {
+        code: true,
+        title: true,
+        orderIndex: true,
+        module: {
+          select: {
+            title: true,
+            orderIndex: true,
+            courseLevel: {
+              select: {
+                code: true,
+                orderIndex: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: [
+        { module: { courseLevel: { orderIndex: "asc" } } },
+        { module: { orderIndex: "asc" } },
+        { orderIndex: "asc" },
+      ],
+    });
+
+    const currentIndex = orderedLessons.findIndex((item) => item.code === lesson.code);
+    const nextRaw =
+      currentIndex >= 0 && currentIndex < orderedLessons.length - 1
+        ? orderedLessons[currentIndex + 1]
+        : null;
+
+    const nextLesson = nextRaw
+      ? {
+          code: nextRaw.code,
+          title: nextRaw.title,
+          moduleTitle: nextRaw.module.title,
+          levelCode: nextRaw.module.courseLevel.code,
+        }
+      : null;
+
+    return {
+      ...lesson,
+      nextLesson,
+    };
   }
 
   /**
