@@ -3,7 +3,9 @@
   "name": "hanzipath-hsk",
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-02-01",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"
@@ -12,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "hanzipath-db",
-      "database_id": "REPLACE_WITH_YOUR_CLOUDFLARE_D1_DATABASE_ID",
+      "database_id": "aec14cf8-2d2a-487d-b5a0-4d5cbb09e662",
       "migrations_dir": "migrations"
     }
   ]
