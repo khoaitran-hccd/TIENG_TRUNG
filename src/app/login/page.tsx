@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import {
-  ShieldCheck,
   LogIn,
   UserPlus,
   AlertCircle,
@@ -101,9 +100,6 @@ export default function LoginPage() {
           <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">
             {mode === "LOGIN" ? "Đăng nhập học tập" : "Đăng ký tài khoản mới"}
           </h1>
-          <p className="text-xs text-slate-500 dark:text-slate-400">
-            Mỗi Mã ID có lộ trình học, Flashcard SRS và điểm thi lưu riêng biệt.
-          </p>
         </div>
 
         {/* Switcher */}
@@ -143,7 +139,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4">
           <div className="space-y-1.5">
             <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-              Mã ID nhân viên (trong file ID.xlsx):
+              Mã ID nhân viên:
             </label>
             <input
               type="text"
@@ -216,13 +212,6 @@ export default function LoginPage() {
               : "Kiểm tra ID & Tạo tài khoản"}
           </button>
         </form>
-
-        <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-[11px] text-slate-500 dark:text-slate-400 flex items-start gap-2">
-          <ShieldCheck className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
-          <span>
-            Chỉ các Mã ID hợp lệ trong <strong>ID.xlsx</strong> mới được tạo tài khoản (tối đa 50 học viên; tài khoản không truy cập quá 30 ngày sẽ tự động được dọn dẹp).
-          </span>
-        </div>
       </div>
     </div>
   );
