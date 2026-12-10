@@ -21,6 +21,7 @@ import {
   exportLearnerDataAction,
   restoreLearnerDataAction,
 } from "@/server/actions/backup-actions";
+import { changePasswordAction } from "@/server/actions/auth-actions";
 import { cn } from "@/lib/utils";
 
 interface SettingsClientProps {
@@ -56,6 +57,23 @@ export function SettingsClient({ initialProfile, isAiConfigured }: SettingsClien
   const [isExporting, setIsExporting] = useState(false);
   const [isRestoring, setIsRestoring] = useState(false);
   const [restoreStatus, setRestoreStatus] = useState<string | null>(null);
+
+  // Change password states
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [pwMessage, setPwMessage] = useState<string | null>(null);
+
+  const handleChangePassword = async () => {
+    setPwMessage(null);
+    const res = await changePasswordAction({ currentPassword, newPassword });
+    if (res.ok) {
+      setPwMessage("Đổi mật khẩu thành công!");
+      setCurrentPassword("");
+      setNewPassword("");
+    } else {
+      setPwMessage(`Lỗi: ${res.error}`);
+    }
+  };
 
   const handleSaveProfile = async () => {
     setIsSaving(true);
@@ -165,6 +183,43 @@ export function SettingsClient({ initialProfile, isAiConfigured }: SettingsClien
               </span>
             )}
           </div>
+        </div>
+      </div>
+
+      {/* 1b. Đổi mật khẩu */}
+      <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm space-y-4">
+        <h3 className="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+          <ShieldCheck className="w-5 h-5 text-brand-500" /> Đổi mật khẩu tài khoản
+        </h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <input
+            type="password"
+            value={currentPassword}
+            onChange={(e) => setCurrentPassword(e.target.value)}
+            placeholder="Mật khẩu hiện tại"
+            className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-brand-500"
+          />
+          <input
+            type="password"
+            value={newPassword}
+            onChange={(e) => setNewPassword(e.target.value)}
+            placeholder="Mật khẩu mới (tối thiểu 4 ký tự)"
+            className="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:outline-none focus:border-brand-500"
+          />
+        </div>
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={handleChangePassword}
+            className="px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-bold text-xs shadow-sm"
+          >
+            Cập nhật mật khẩu
+          </button>
+          {pwMessage && (
+            <span className={cn("text-xs font-bold", pwMessage.startsWith("Lỗi") ? "text-rose-600" : "text-emerald-600")}>
+              {pwMessage}
+            </span>
+          )}
         </div>
       </div>
 

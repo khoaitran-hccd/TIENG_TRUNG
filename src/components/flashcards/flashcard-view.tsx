@@ -50,6 +50,7 @@ export function FlashcardDeck({
   const [cards, setCards] = useState<FlashcardData[]>(initialCards);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [showFrontPinyin, setShowFrontPinyin] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [startTime, setStartTime] = useState<number>(0);
 
@@ -150,14 +151,28 @@ export function FlashcardDeck({
   return (
     <div className="max-w-xl mx-auto space-y-6">
       {/* Header Info */}
-      <div className="flex items-center justify-between text-xs font-semibold text-slate-500">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-500">
         <span className="flex items-center gap-1.5">
           <Layers className="w-4 h-4 text-brand-500" />
           Thẻ {currentIndex + 1} / {cards.length} cần ôn
         </span>
-        <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
-          Khoảng cách: {currentCard.srsState?.intervalDays ?? 0} ngày
-        </span>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setShowFrontPinyin((v) => !v)}
+            className={cn(
+              "px-2.5 py-1 rounded-full border transition-colors",
+              showFrontPinyin
+                ? "bg-brand-50 dark:bg-brand-950/60 border-brand-300 text-brand-600 dark:text-brand-400"
+                : "bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-500"
+            )}
+          >
+            {showFrontPinyin ? "Hiện Pinyin" : "Ẩn Pinyin"}
+          </button>
+          <span className="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            Khoảng cách: {currentCard.srsState?.intervalDays ?? 0} ngày
+          </span>
+        </div>
       </div>
 
       {/* 3D Flashcard Container */}
@@ -172,12 +187,17 @@ export function FlashcardDeck({
               Mặt trước • Nhấn Space hoặc Click để lật
             </span>
 
-            <div className="space-y-4">
-              <span className="text-7xl sm:text-8xl font-black text-slate-900 dark:text-white font-chinese tracking-wide">
+            <div className="space-y-3">
+              <span className="text-7xl sm:text-8xl font-black text-slate-900 dark:text-white font-chinese tracking-wide block">
                 {voc.simplified}
               </span>
+              {showFrontPinyin && (
+                <p className="text-2xl font-bold text-brand-600 dark:text-brand-400">
+                  {voc.pinyin}
+                </p>
+              )}
               {voc.partOfSpeech && (
-                <span className="text-xs font-medium px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
+                <span className="inline-block text-xs font-medium px-2 py-0.5 rounded bg-brand-50 dark:bg-brand-950 text-brand-600 dark:text-brand-400">
                   {voc.partOfSpeech}
                 </span>
               )}

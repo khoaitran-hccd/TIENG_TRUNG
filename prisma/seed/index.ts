@@ -1,4 +1,8 @@
 import { PrismaClient } from "@prisma/client";
+import * as XLSX from "xlsx";
+import * as path from "path";
+import * as fs from "fs";
+import { hashPassword, DEFAULT_ADMIN_ID } from "../../src/lib/auth/session";
 import { a0CourseData } from "./data/a0-data";
 import { hsk1CourseData } from "./data/hsk1-data";
 import { hsk2And3CourseData } from "./data/hsk2-3-data";
@@ -19,6 +23,12 @@ import {
   EXTRA_VOCABULARIES,
   EXTRA_HANZI_CHARACTERS,
 } from "./data/grammar-and-vocab-expansion";
+import {
+  TOPIC97_HSK1_MODULES,
+  TOPIC97_HSK2_MODULES,
+  TOPIC97_HSK3_MODULES,
+} from "./data/topic97-cong-xuong-data";
+import topic97Raw from "./data/topic97-extra-vocab.json";
 import { mockExamsData } from "./data/exam-data";
 
 const prisma = new PrismaClient();
@@ -189,6 +199,7 @@ async function main() {
     ...(hsk1CourseData.modules as SeedModuleInput[]),
     ...FACTORY_HSK1_MODULES,
     ...DAILY_HSK1_EXPANSION,
+    ...TOPIC97_HSK1_MODULES,
   ]);
 
   // 4. Nạp Course Level HSK 2 + Công xưởng Linh kiện Điện tử
@@ -211,6 +222,7 @@ async function main() {
     ...(hsk2And3CourseData.hsk2Level.modules as SeedModuleInput[]),
     ...FACTORY_HSK2_MODULES,
     ...DAILY_HSK2_EXPANSION,
+    ...TOPIC97_HSK2_MODULES,
   ]);
 
   // 5. Nạp Course Level HSK 3 + Báo cáo & Xử lý sự cố Công xưởng
@@ -236,6 +248,7 @@ async function main() {
       orderIndex: m.orderIndex + 1,
     })),
     ...DAILY_HSK3_EXPANSION,
+    ...TOPIC97_HSK3_MODULES,
   ]);
 
   // 6. Nạp chữ Hán cốt lõi + chữ Hán Công xưởng Điện tử
@@ -328,6 +341,55 @@ async function main() {
     }
   }
 
+  // 6d. Tích hợp từ vựng & câu mẫu từ dự án D:\Tai_Lieu\Tieng_Trung (lọc trùng tuyệt đối)
+  for (const voc of topic97Raw.vocabularies) {
+    const existing = await prisma.vocabulary.findFirst({
+      where: { simplified: voc.simplified },
+    });
+    if (!existing) {
+      const createdVoc = await prisma.vocabulary.create({
+        data: {
+          simplified: voc.simplified,
+          pinyin: voc.pinyin,
+          meaningVi: voc.meaningVi,
+          partOfSpeech: "phrase",
+          hskLevel: voc.hskLevel || "HSK2",
+          notes: voc.notes || "Công xưởng (97)",
+        },
+      });
+      if (voc.example) {
+        await prisma.vocabularyExample.create({
+          data: {
+            vocabularyId: createdVoc.id,
+            chineseText: voc.example.chineseText,
+            pinyinText: voc.example.pinyinText,
+            meaningVi: voc.example.meaningVi,
+          },
+        });
+      }
+    }
+  }
+
+  // Bổ sung các câu thực chiến Công xưởng (97) chưa có vào VocabularyExample để luyện Nghe/Nói
+  const anchorVoc = await prisma.vocabulary.findFirst({ where: { simplified: "产线" } }) || await prisma.vocabulary.findFirst();
+  if (anchorVoc) {
+    for (const s of topic97Raw.sentences) {
+      const existsEx = await prisma.vocabularyExample.findFirst({
+        where: { chineseText: s.chineseText },
+      });
+      if (!existsEx) {
+        await prisma.vocabularyExample.create({
+          data: {
+            vocabularyId: anchorVoc.id,
+            chineseText: s.chineseText,
+            pinyinText: s.pinyinText,
+            meaningVi: s.meaningVi,
+          },
+        });
+      }
+    }
+  }
+
   // 7. Nạp đề thi mô phỏng HSK & Đề thi Công xưởng Điện tử
   for (const examData of mockExamsData) {
     const exam = await prisma.exam.upsert({
@@ -375,6 +437,83 @@ async function main() {
         });
       }
     }
+  }
+
+  // 8. Nạp danh sách Mã ID hợp lệ từ ID.xlsx & Tài khoản Admin mặc định (25114641)
+  const idXlsxPath = path.resolve(process.cwd(), "ID.xlsx");
+  if (fs.existsSync(idXlsxPath)) {
+    const wb = XLSX.readFile(idXlsxPath);
+    const rows = XLSX.utils.sheet_to_json<any[]>(wb.Sheets[wb.SheetNames[0]], { header: 1 });
+    const employees: Array<{ employeeId: string; fullName: string; department: string | null }> = [];
+    const seenIds = new Set<string>();
+
+    for (let i = 5; i < rows.length; i++) {
+      const r = rows[i];
+      if (!r) continue;
+      const empId = String(r[1] || "").trim();
+      const fullName = String(r[2] || "").trim();
+      const dept = String(r[3] || "").trim() || null;
+      if (empId && /^\d+$/.test(empId) && !seenIds.has(empId)) {
+        seenIds.add(empId);
+        employees.push({
+          employeeId: empId,
+          fullName: fullName || `NV ${empId}`,
+          department: dept,
+        });
+      }
+    }
+
+    // Xóa cũ nạp mới nhanh gọn cho AllowedEmployee
+    await prisma.allowedEmployee.deleteMany();
+    const chunkSize = 200;
+    for (let i = 0; i < employees.length; i += chunkSize) {
+      await prisma.allowedEmployee.createMany({
+        data: employees.slice(i, i + chunkSize),
+      });
+    }
+    console.log(`✅ Đã nạp ${employees.length} Mã ID hợp lệ từ ID.xlsx`);
+  }
+
+  // Tạo sẵn Admin mặc định 25114641 (nếu chưa có)
+  const existingAdmin = await prisma.user.findUnique({
+    where: { employeeId: DEFAULT_ADMIN_ID },
+  });
+  if (!existingAdmin) {
+    const allowedAdmin = await prisma.allowedEmployee.findUnique({
+      where: { employeeId: DEFAULT_ADMIN_ID },
+    });
+    const adminHash = await hashPassword(DEFAULT_ADMIN_ID);
+    await prisma.user.create({
+      data: {
+        employeeId: DEFAULT_ADMIN_ID,
+        passwordHash: adminHash,
+        role: "ADMIN",
+        learnerProfile: {
+          create: {
+            displayName: allowedAdmin?.fullName || "Admin 25114641",
+            targetLevel: "HSK3",
+            settings: {
+              create: {
+                theme: "system",
+                chineseFontSize: "normal",
+                showPinyinDefault: true,
+                showMeaningDefault: true,
+                autoPlayAudio: true,
+                audioPlaybackRate: 1.0,
+              },
+            },
+            dailyGoal: {
+              create: {
+                targetMinutes: 15,
+                targetCardsReview: 20,
+                targetLessons: 1,
+              },
+            },
+          },
+        },
+      },
+    });
+    console.log(`✅ Đã tạo tài khoản Admin mặc định: ID=${DEFAULT_ADMIN_ID} / Pass=${DEFAULT_ADMIN_ID}`);
   }
 
   console.log("🎉 Seed hoàn thành 100% giáo trình A0 → HSK 3 + Công xưởng Linh kiện Điện tử!");

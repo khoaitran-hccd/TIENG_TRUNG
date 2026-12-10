@@ -8,11 +8,35 @@ generator client {
 }
 
 // ==========================================
-// 1. CẤU HÌNH CÁ NHÂN & NGƯỜI HỌC
+// 1. TÀI KHOẢN & DANH SÁCH ID HỢP LỆ (ID.xlsx)
+// ==========================================
+
+model AllowedEmployee {
+  employeeId String   @id
+  fullName   String
+  department String?
+  createdAt  DateTime @default(now())
+}
+
+model User {
+  id             String          @id @default(cuid())
+  employeeId     String          @unique
+  passwordHash   String
+  role           String          @default("USER") // "USER" | "ADMIN"
+  lastActiveAt   DateTime        @default(now())
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  learnerProfile LearnerProfile?
+}
+
+// ==========================================
+// 2. CẤU HÌNH CÁ NHÂN & NGƯỜI HỌC
 // ==========================================
 
 model LearnerProfile {
   id          String   @id @default(cuid())
+  userId      String?  @unique
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
   displayName String   @default("Người học")
   avatarUrl   String?
   targetLevel String   @default("HSK1")

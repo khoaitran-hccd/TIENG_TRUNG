@@ -1,0 +1,2140 @@
+{
+  "vocabularies": [
+    {
+      "simplified": "拉",
+      "pinyin": "lā",
+      "meaningVi": "Kéo",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu a",
+      "example": null
+    },
+    {
+      "simplified": "打",
+      "pinyin": "dǎ",
+      "meaningVi": "Đóng gói, dập, đánh",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu a",
+      "example": null
+    },
+    {
+      "simplified": "马达",
+      "pinyin": "mǎdá",
+      "meaningVi": "Mô-tơ, động cơ máy",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu a",
+      "example": null
+    },
+    {
+      "simplified": "卡",
+      "pinyin": "kǎ",
+      "meaningVi": "Thẻ, bị kẹt",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu a",
+      "example": null
+    },
+    {
+      "simplified": "台",
+      "pinyin": "tái",
+      "meaningVi": "Cái, chiếc (máy móc)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ai",
+      "example": null
+    },
+    {
+      "simplified": "拆",
+      "pinyin": "chāi",
+      "meaningVi": "Tháo, dỡ",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ai",
+      "example": {
+        "chineseText": "拆封了的料要优先使用。",
+        "pinyinText": "Chāifēng le de liào yào yōuxiān shǐyòng.",
+        "meaningVi": "Liệu đã bóc bao bì rồi phải ưu tiên dùng trước."
+      }
+    },
+    {
+      "simplified": "排",
+      "pinyin": "pái",
+      "meaningVi": "Sắp xếp, bố trí",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ai",
+      "example": {
+        "chineseText": "听我安排！",
+        "pinyinText": "Tīng wǒ ānpái!",
+        "meaningVi": "Nghe theo sự sắp xếp của tôi!"
+      }
+    },
+    {
+      "simplified": "材料",
+      "pinyin": "cáiliào",
+      "meaningVi": "Nguyên vật liệu",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ai",
+      "example": null
+    },
+    {
+      "simplified": "包",
+      "pinyin": "bāo",
+      "meaningVi": "Đóng gói, bao bì",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ao",
+      "example": null
+    },
+    {
+      "simplified": "报废",
+      "pinyin": "bàofèi",
+      "meaningVi": "Báo phế, hàng hỏng bỏ đi",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ao",
+      "example": {
+        "chineseText": "拿错料会导致整批报废。",
+        "pinyinText": "Ná cuò liào huì dǎozhì zhěng pī bàofèi.",
+        "meaningVi": "Lấy nhầm liệu sẽ dẫn đến phế bỏ cả lô."
+      }
+    },
+    {
+      "simplified": "刀",
+      "pinyin": "dāo",
+      "meaningVi": "Dao",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ao",
+      "example": null
+    },
+    {
+      "simplified": "好",
+      "pinyin": "hǎo",
+      "meaningVi": "Tốt, đạt chuẩn (OK)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ao",
+      "example": {
+        "chineseText": "问题已经处理好了，我们会继续改善。",
+        "pinyinText": "Wèntí yǐjīng chǔlǐ hǎo le, wǒmen huì jìxù gǎishàn.",
+        "meaningVi": "Vấn đề đã xử lý xong, chúng tôi sẽ tiếp tục cải thiện."
+      }
+    },
+    {
+      "simplified": "班",
+      "pinyin": "bān",
+      "meaningVi": "Ca làm việc, tổ sản xuất",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu an",
+      "example": {
+        "chineseText": "领班统计一下今晚的加班人数。",
+        "pinyinText": "Lǐngbān tǒngjì yíxià jīnwǎn de jiābān rénshù.",
+        "meaningVi": "Chuyền trưởng thống kê lại số người tăng ca tối nay nhé."
+      }
+    },
+    {
+      "simplified": "单",
+      "pinyin": "dān",
+      "meaningVi": "Đơn, phiếu",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu an",
+      "example": {
+        "chineseText": "这个料号跟 BOM 单对不上。",
+        "pinyinText": "Zhège liàohào gēn BOM dān duì bù shàng.",
+        "meaningVi": "Mã liệu này không khớp với bảng BOM."
+      }
+    },
+    {
+      "simplified": "干",
+      "pinyin": "gàn",
+      "meaningVi": "Làm",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu an",
+      "example": null
+    },
+    {
+      "simplified": "产",
+      "pinyin": "chǎn",
+      "meaningVi": "Sản xuất, sản lượng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu an",
+      "example": {
+        "chineseText": "产线等料停线 10 分钟了。",
+        "pinyinText": "Chǎnxiàn děngliào tíngxiàn shí fēnzhōng le.",
+        "meaningVi": "Chuyền chờ liệu dừng máy 10 phút rồi."
+      }
+    },
+    {
+      "simplified": "厂",
+      "pinyin": "chǎng",
+      "meaningVi": "Nhà máy, công xưởng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ang",
+      "example": null
+    },
+    {
+      "simplified": "仓",
+      "pinyin": "cāng",
+      "meaningVi": "Kho bãi nguyên liệu",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ang",
+      "example": null
+    },
+    {
+      "simplified": "帮",
+      "pinyin": "bāng",
+      "meaningVi": "Giúp đỡ, hỗ trợ chuyền",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ang",
+      "example": null
+    },
+    {
+      "simplified": "忙",
+      "pinyin": "máng",
+      "meaningVi": "Bận rộn, hàng gấp",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ang",
+      "example": null
+    },
+    {
+      "simplified": "模",
+      "pinyin": "mó",
+      "meaningVi": "Khuôn mẫu",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu o",
+      "example": null
+    },
+    {
+      "simplified": "破",
+      "pinyin": "pò",
+      "meaningVi": "Rách, vỡ, hỏng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu o",
+      "example": null
+    },
+    {
+      "simplified": "手",
+      "pinyin": "shǒu",
+      "meaningVi": "Tay, thao tác",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ou",
+      "example": null
+    },
+    {
+      "simplified": "工",
+      "pinyin": "gōng",
+      "meaningVi": "Công nhân / Công việc",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ong",
+      "example": {
+        "chineseText": "全体员工都严格执行安全规定。",
+        "pinyinText": "Quántǐ yuángōng dōu yángé zhíxíng ānquán guīdìng.",
+        "meaningVi": "Toàn thể nhân viên đều nghiêm túc thực hiện quy định an toàn."
+      }
+    },
+    {
+      "simplified": "送",
+      "pinyin": "sòng",
+      "meaningVi": "Giao",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ong",
+      "example": null
+    },
+    {
+      "simplified": "测",
+      "pinyin": "cè",
+      "meaningVi": "Đo lường, test",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu e",
+      "example": null
+    },
+    {
+      "simplified": "废",
+      "pinyin": "fèi",
+      "meaningVi": "Phế phẩm",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ei",
+      "example": {
+        "chineseText": "拿错料会导致整批报废。",
+        "pinyinText": "Ná cuò liào huì dǎozhì zhěng pī bàofèi.",
+        "meaningVi": "Lấy nhầm liệu sẽ dẫn đến phế bỏ cả lô."
+      }
+    },
+    {
+      "simplified": "机",
+      "pinyin": "jī",
+      "meaningVi": "Máy móc",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu i",
+      "example": {
+        "chineseText": "5 号机缺料了，快点去领料！",
+        "pinyinText": "Wǔ hào jī quēliào le, kuài diǎn qù lǐngliào!",
+        "meaningVi": "Máy số 5 thiếu liệu rồi, mau đi lấy liệu!"
+      }
+    },
+    {
+      "simplified": "批",
+      "pinyin": "pī",
+      "meaningVi": "Lô hàng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu i",
+      "example": {
+        "chineseText": "拿错料会导致整批报废。",
+        "pinyinText": "Ná cuò liào huì dǎozhì zhěng pī bàofèi.",
+        "meaningVi": "Lấy nhầm liệu sẽ dẫn đến phế bỏ cả lô."
+      }
+    },
+    {
+      "simplified": "料",
+      "pinyin": "liào",
+      "meaningVi": "Nguyên liệu, vật tư",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu iao",
+      "example": {
+        "chineseText": "这个料号跟 BOM 单对不上。",
+        "pinyinText": "Zhège liàohào gēn BOM dān duì bù shàng.",
+        "meaningVi": "Mã liệu này không khớp với bảng BOM."
+      }
+    },
+    {
+      "simplified": "标",
+      "pinyin": "biāo",
+      "meaningVi": "Tem, nhãn mác, tiêu chuẩn",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu iao",
+      "example": {
+        "chineseText": "扫描标签，确认是不是正确的料。",
+        "pinyinText": "Sǎomiáo biāoqiān, quèrèn shì bù shì zhèngquè de liào.",
+        "meaningVi": "Quét tem nhãn, xác nhận xem có đúng liệu không."
+      }
+    },
+    {
+      "simplified": "修",
+      "pinyin": "xiū",
+      "meaningVi": "Sửa chữa (hàng lỗi, máy)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu iu",
+      "example": null
+    },
+    {
+      "simplified": "线",
+      "pinyin": "xiàn",
+      "meaningVi": "Chuyền sản xuất, dây chuyền",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ian",
+      "example": {
+        "chineseText": "我们线人力不够，请派两个人来支援。",
+        "pinyinText": "Wǒmen xiàn rénlì búgòu, qǐng pài liǎng gè rén lái zhīyuán.",
+        "meaningVi": "Chuyền chúng tôi không đủ nhân lực, xin cử 2 người sang chi viện."
+      }
+    },
+    {
+      "simplified": "检",
+      "pinyin": "jiǎn",
+      "meaningVi": "Kiểm tra",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ian",
+      "example": {
+        "chineseText": "抛料率太高，叫 ME 来检查飞达 (Feeder)。",
+        "pinyinText": "Pāoliào lǜ tài gāo, jiào ME lái jiǎnchá Feeder.",
+        "meaningVi": "Tỷ lệ bắn liệu cao quá, gọi ME qua kiểm tra Feeder."
+      }
+    },
+    {
+      "simplified": "品",
+      "pinyin": "pǐn",
+      "meaningVi": "Sản phẩm, phẩm chất",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu in",
+      "example": {
+        "chineseText": "发现了NG产品。",
+        "pinyinText": "Fāxiàn le NG chǎnpǐn.",
+        "meaningVi": "Đã phát hiện sản phẩm NG."
+      }
+    },
+    {
+      "simplified": "箱",
+      "pinyin": "xiāng",
+      "meaningVi": "Thùng carton, hộp đóng gói",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu iang",
+      "example": null
+    },
+    {
+      "simplified": "停",
+      "pinyin": "tíng",
+      "meaningVi": "Dừng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ing",
+      "example": {
+        "chineseText": "产线等料停线 10 分钟了。",
+        "pinyinText": "Chǎnxiàn děngliào tíngxiàn shí fēnzhōng le.",
+        "meaningVi": "Chuyền chờ liệu dừng máy 10 phút rồi."
+      }
+    },
+    {
+      "simplified": "库",
+      "pinyin": "kù",
+      "meaningVi": "Kho bãi",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu u",
+      "example": null
+    },
+    {
+      "simplified": "刷",
+      "pinyin": "shuā",
+      "meaningVi": "Quẹt thẻ",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ua",
+      "example": null
+    },
+    {
+      "simplified": "坏",
+      "pinyin": "huài",
+      "meaningVi": "Hỏng hóc",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu uai",
+      "example": null
+    },
+    {
+      "simplified": "换",
+      "pinyin": "huàn",
+      "meaningVi": "Đổi mã hàng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu uan",
+      "example": {
+        "chineseText": "换料后一定要让 IPQC 确认。",
+        "pinyinText": "Huànliào hòu yīdìng yào ràng IPQC quèrèn.",
+        "meaningVi": "Sau khi đổi liệu nhất định phải bảo IPQC xác nhận."
+      }
+    },
+    {
+      "simplified": "装",
+      "pinyin": "zhuāng",
+      "meaningVi": "Đóng thùng",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu uang",
+      "example": null
+    },
+    {
+      "simplified": "缺",
+      "pinyin": "quē",
+      "meaningVi": "Thiếu liệu",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu üe",
+      "example": {
+        "chineseText": "5 号机缺料了，快点去领料！",
+        "pinyinText": "Wǔ hào jī quēliào le, kuài diǎn qù lǐngliào!",
+        "meaningVi": "Máy số 5 thiếu liệu rồi, mau đi lấy liệu!"
+      }
+    },
+    {
+      "simplified": "运",
+      "pinyin": "yùn",
+      "meaningVi": "Vận chuyển",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2: Vận mẫu ün",
+      "example": null
+    },
+    {
+      "simplified": "零",
+      "pinyin": "líng",
+      "meaningVi": "Số 0",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "一",
+      "pinyin": "yī / yāo",
+      "meaningVi": "Số 1 (đọc yāo khi đọc mã)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": {
+        "chineseText": "快一点！",
+        "pinyinText": "Kuài yìdiǎn!",
+        "meaningVi": "Nhanh lên!"
+      }
+    },
+    {
+      "simplified": "二 / 两",
+      "pinyin": "èr / liǎng",
+      "meaningVi": "Số 2 (liǎng đi với lượng từ)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "十",
+      "pinyin": "shí",
+      "meaningVi": "Số 10",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": {
+        "chineseText": "今天出勤三十人，两人请假，一人迟到。",
+        "pinyinText": "Jīntiān chūqín sānshí rén, liǎng rén qǐngjià, yì rén chídào.",
+        "meaningVi": "Hôm nay đi làm 30 người, 2 người xin nghỉ phép, 1 người đi muộn."
+      }
+    },
+    {
+      "simplified": "百",
+      "pinyin": "bǎi",
+      "meaningVi": "Hàng trăm (250 cái: 二百五十个)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "千",
+      "pinyin": "qiān",
+      "meaningVi": "Hàng nghìn (1,200 thùng: 一千二百箱)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "我 / 你 / 您",
+      "pinyin": "wǒ / nǐ / nín",
+      "meaningVi": "Tôi / Bạn / Ngài (kính trọng)",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": {
+        "chineseText": "听我安排！",
+        "pinyinText": "Tīng wǒ ānpái!",
+        "meaningVi": "Nghe theo sự sắp xếp của tôi!"
+      }
+    },
+    {
+      "simplified": "我们 / 大家",
+      "pinyin": "wǒmen / dàjiā",
+      "meaningVi": "Chúng tôi / Mọi người",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": {
+        "chineseText": "我们线人力不够，请派两个人来支援。",
+        "pinyinText": "Wǒmen xiàn rénlì búgòu, qǐng pài liǎng gè rén lái zhīyuán.",
+        "meaningVi": "Chuyền chúng tôi không đủ nhân lực, xin cử 2 người sang chi viện."
+      }
+    },
+    {
+      "simplified": "这儿 / 那儿",
+      "pinyin": "zhèr / nàr",
+      "meaningVi": "Ở đây / Ở đó",
+      "hskLevel": "HSK1",
+      "notes": "Buổi 1–2 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "早会",
+      "pinyin": "zǎohuì",
+      "meaningVi": "Họp ca đầu giờ",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "大家集合开早会",
+        "pinyinText": "Dàjiā jíhé kāi zǎohuì le!",
+        "meaningVi": "Mọi người tập trung họp đầu giờ!"
+      }
+    },
+    {
+      "simplified": "点名",
+      "pinyin": "diǎnmíng",
+      "meaningVi": "Điểm danh",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "大家集合开早会，现在开始点名。",
+        "pinyinText": "Dàjiā jíhé kāi zǎohuì, xiànzài kāishǐ diǎnmíng.",
+        "meaningVi": "Mọi người tập hợp họp đầu giờ, bây giờ bắt đầu điểm danh."
+      }
+    },
+    {
+      "simplified": "出勤",
+      "pinyin": "chūqín",
+      "meaningVi": "Đi làm / Chuyên cần",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "今天出勤三十人，两人请假，一人迟到。",
+        "pinyinText": "Jīntiān chūqín sānshí rén, liǎng rén qǐngjià, yì rén chídào.",
+        "meaningVi": "Hôm nay đi làm 30 người, 2 người xin nghỉ phép, 1 người đi muộn."
+      }
+    },
+    {
+      "simplified": "请假",
+      "pinyin": "qǐngjià",
+      "meaningVi": "Xin nghỉ phép",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "今天有两个人请假。",
+        "pinyinText": "Jīntiān yǒu liǎng ge rén qǐngjià.",
+        "meaningVi": "Hôm nay có hai người xin nghỉ."
+      }
+    },
+    {
+      "simplified": "旷工",
+      "pinyin": "kuànggōng",
+      "meaningVi": "Tự ý nghỉ việc (Trốn làm)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "迟到",
+      "pinyin": "chídào",
+      "meaningVi": "Đi muộn",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "有人迟到吗？",
+        "pinyinText": "Yǒurén chídào ma?",
+        "meaningVi": "Có người đi muộn không?"
+      }
+    },
+    {
+      "simplified": "离职",
+      "pinyin": "lízhí",
+      "meaningVi": "Nghỉ việc",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "加班人数",
+      "pinyin": "jiābān rénshù",
+      "meaningVi": "Số người tăng ca",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "领班统计一下今晚的加班人数。",
+        "pinyinText": "Lǐngbān tǒngjì yíxià jīnwǎn de jiābān rénshù.",
+        "meaningVi": "Chuyền trưởng thống kê lại số người tăng ca tối nay nhé."
+      }
+    },
+    {
+      "simplified": "人力",
+      "pinyin": "rénlì",
+      "meaningVi": "Nhân lực",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "我们线人力不够，请派两个人来支援。",
+        "pinyinText": "Wǒmen xiàn rénlì búgòu, qǐng pài liǎng gè rén lái zhīyuán.",
+        "meaningVi": "Chuyền chúng tôi không đủ nhân lực, xin cử 2 người sang chi viện."
+      }
+    },
+    {
+      "simplified": "领班",
+      "pinyin": "lǐngbān",
+      "meaningVi": "Leader",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "领班统计一下今晚的加班人数。",
+        "pinyinText": "Lǐngbān tǒngjì yíxià jīnwǎn de jiābān rénshù.",
+        "meaningVi": "Chuyền trưởng thống kê lại số người tăng ca tối nay nhé."
+      }
+    },
+    {
+      "simplified": "组长",
+      "pinyin": "zǔzhǎng",
+      "meaningVi": "Trưởng nhóm / Trưởng ca",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "员工",
+      "pinyin": "yuángōng",
+      "meaningVi": "Công nhân / OP",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "全体员工都严格执行安全规定。",
+        "pinyinText": "Quántǐ yuángōng dōu yángé zhíxíng ānquán guīdìng.",
+        "meaningVi": "Toàn thể nhân viên đều nghiêm túc thực hiện quy định an toàn."
+      }
+    },
+    {
+      "simplified": "支持/支援",
+      "pinyin": "zhīchí/zhīyuán",
+      "meaningVi": "Hỗ trợ / Chi viện",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "工位/位置",
+      "pinyin": "gōngwèi/wèizhì",
+      "meaningVi": "Vị trí thao tác",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "熟练工/老员工",
+      "pinyin": "shúliàngōng/Lǎo yuángōng",
+      "meaningVi": "Thợ lành nghề / Nhân viên cũ",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "新员工",
+      "pinyin": "xīn yuángōng",
+      "meaningVi": "Nhân viên mới",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "临时工",
+      "pinyin": "línshígōng",
+      "meaningVi": "Công nhân thời vụ",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "实习生",
+      "pinyin": "shíxíshēng",
+      "meaningVi": "Thực tập sinh",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "多能工",
+      "pinyin": "duōnénggōng",
+      "meaningVi": "Công nhân đa năng (Multi)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "培训",
+      "pinyin": "péixùn",
+      "meaningVi": "Đào tạo / Tập huấn",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "白班 / 夜班",
+      "pinyin": "báibān/yèbān",
+      "meaningVi": "Ca ngày / Ca đêm",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "生产",
+      "pinyin": "shēngchǎn",
+      "meaningVi": "Sản xuất",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "今天的生产任务已经完成了。",
+        "pinyinText": "Jīntiān de shēngchǎn rènwu yǐjīng wánchéng le.",
+        "meaningVi": "Nhiệm vụ sản xuất hôm nay đã hoàn thành."
+      }
+    },
+    {
+      "simplified": "排程",
+      "pinyin": "páichéng",
+      "meaningVi": "Kế hoạch / Lịch trình",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "产量",
+      "pinyin": "chǎnliàng",
+      "meaningVi": "Sản lượng",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "本班的产量和效率都达到标准了。",
+        "pinyinText": "Běn bān de chǎnliàng hé xiàolǜ dōu dádào biāozhǔn le.",
+        "meaningVi": "Sản lượng và hiệu suất của ca này đều đạt tiêu chuẩn."
+      }
+    },
+    {
+      "simplified": "安排",
+      "pinyin": "ānpái",
+      "meaningVi": "Sắp xếp",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": {
+        "chineseText": "听我安排！",
+        "pinyinText": "Tīng wǒ ānpái!",
+        "meaningVi": "Nghe theo sự sắp xếp của tôi!"
+      }
+    },
+    {
+      "simplified": "调换",
+      "pinyin": "diàohuàn",
+      "meaningVi": "Điều chuyển / Đổi chỗ",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "状态",
+      "pinyin": "zhuàngtài",
+      "meaningVi": "Trạng thái / Sức khỏe",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "离岗",
+      "pinyin": "lígǎng",
+      "meaningVi": "Rời vị trí làm việc",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 3 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "排产",
+      "pinyin": "páichǎn",
+      "meaningVi": "Lập kế hoạch sản xuất",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 产 (chǎn) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "产能",
+      "pinyin": "chǎnnéng",
+      "meaningVi": "Năng suất dây chuyền",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 产 (chǎn) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "超产",
+      "pinyin": "chāochǎn",
+      "meaningVi": "Sản xuất vượt định mức",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 产 (chǎn) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "停产",
+      "pinyin": "tíngchǎn",
+      "meaningVi": "Dừng dây chuyền sản xuất",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 产 (chǎn) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "量产",
+      "pinyin": "liàngchǎn",
+      "meaningVi": "Sản xuất hàng loạt",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 产 (chǎn) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "产品",
+      "pinyin": "chǎnpǐn",
+      "meaningVi": "Sản phẩm hoàn chỉnh",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 产 (chǎn) - Buổi 3",
+      "example": {
+        "chineseText": "发现了NG产品。",
+        "pinyinText": "Fāxiàn le NG chǎnpǐn.",
+        "meaningVi": "Đã phát hiện sản phẩm NG."
+      }
+    },
+    {
+      "simplified": "上班",
+      "pinyin": "shàngbān",
+      "meaningVi": "Đi làm, bắt đầu ca",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "下班",
+      "pinyin": "xiàbān",
+      "meaningVi": "Tan ca, hết giờ làm",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "加班",
+      "pinyin": "jiābān",
+      "meaningVi": "Tăng ca, làm thêm giờ",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": {
+        "chineseText": "领班统计一下今晚的加班人数。",
+        "pinyinText": "Lǐngbān tǒngjì yíxià jīnwǎn de jiābān rénshù.",
+        "meaningVi": "Chuyền trưởng thống kê lại số người tăng ca tối nay nhé."
+      }
+    },
+    {
+      "simplified": "班长",
+      "pinyin": "bānzhǎng",
+      "meaningVi": "Tổ trưởng / Trưởng ca",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "白班",
+      "pinyin": "báibān",
+      "meaningVi": "Ca ngày",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "夜班",
+      "pinyin": "yèbān",
+      "meaningVi": "Ca đêm",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "当班",
+      "pinyin": "dāngbān",
+      "meaningVi": "Đang trực ca",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "换班",
+      "pinyin": "huànbān",
+      "meaningVi": "Đổi ca, bàn giao ca",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 班 (bān) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "加工",
+      "pinyin": "jiāgōng",
+      "meaningVi": "Gia công sản phẩm",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "返工",
+      "pinyin": "fǎngōng",
+      "meaningVi": "Làm lại hàng lỗi (Rework)",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "工单",
+      "pinyin": "gōngdān",
+      "meaningVi": "Lệnh sản xuất (WO)",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "工序",
+      "pinyin": "gōngxù",
+      "meaningVi": "Công đoạn sản xuất",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "工时",
+      "pinyin": "gōngshí",
+      "meaningVi": "Giờ công định mức",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "工艺",
+      "pinyin": "gōngyì",
+      "meaningVi": "Quy trình công nghệ",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "帮工",
+      "pinyin": "bānggōng",
+      "meaningVi": "Thợ phụ, phụ việc",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "停工",
+      "pinyin": "tínggōng",
+      "meaningVi": "Ngừng việc, dừng chuyền",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 工 (gōng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "上料",
+      "pinyin": "shàngliào",
+      "meaningVi": "Cấp liệu vào chuyền",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 上 (shàng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "上传",
+      "pinyin": "shàngchuán",
+      "meaningVi": "Tải dữ liệu lên",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 上 (shàng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "上架",
+      "pinyin": "shàngjià",
+      "meaningVi": "Xếp hàng lên kệ",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 上 (shàng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "上线",
+      "pinyin": "shàngxiàn",
+      "meaningVi": "Lên chuyền sản xuất",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 上 (shàng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "上级",
+      "pinyin": "shàngjí",
+      "meaningVi": "Cấp trên quản lý",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 上 (shàng) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "下料",
+      "pinyin": "xiàliào",
+      "meaningVi": "Xuống liệu, cắt phôi",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 下 (xià) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "下单",
+      "pinyin": "xiàdān",
+      "meaningVi": "Đặt đơn hàng mới",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 下 (xià) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "下线",
+      "pinyin": "xiàxiàn",
+      "meaningVi": "Xuống chuyền thành phẩm",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 下 (xià) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "下属",
+      "pinyin": "xiàshǔ",
+      "meaningVi": "Nhân viên cấp dưới",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 下 (xià) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "下降",
+      "pinyin": "xiàjiàng",
+      "meaningVi": "Giảm sút sản lượng",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 下 (xià) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "出货",
+      "pinyin": "chūhuò",
+      "meaningVi": "Xuất hàng giao khách",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 出 (chū) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "出库",
+      "pinyin": "chūkù",
+      "meaningVi": "Xuất vật tư khỏi kho",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 出 (chū) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "出差",
+      "pinyin": "chūchāi",
+      "meaningVi": "Đi công tác xa",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 出 (chū) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "出口",
+      "pinyin": "chūkǒu",
+      "meaningVi": "Xuất khẩu hàng hóa",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 出 (chū) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "出错",
+      "pinyin": "chūcuò",
+      "meaningVi": "Phát sinh lỗi sai",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 出 (chū) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "入库",
+      "pinyin": "rùkù",
+      "meaningVi": "Nhập hàng vào kho",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 入 (rù) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "入职",
+      "pinyin": "rùzhí",
+      "meaningVi": "Nhận việc chính thức",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 入 (rù) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "入口",
+      "pinyin": "rùkǒu",
+      "meaningVi": "Cổng vào, lối vào",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 入 (rù) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "输入",
+      "pinyin": "shūrù",
+      "meaningVi": "Nhập liệu hệ thống",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 入 (rù) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "投入",
+      "pinyin": "tóurù",
+      "meaningVi": "Đưa vào vận hành",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 入 (rù) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "开机",
+      "pinyin": "kāijī",
+      "meaningVi": "Bật máy khởi động",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 开 (kāi) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "开会",
+      "pinyin": "kāihuì",
+      "meaningVi": "Họp nhóm triển khai",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 开 (kāi) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "开工",
+      "pinyin": "kāigōng",
+      "meaningVi": "Khởi công sản xuất",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 开 (kāi) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "开发",
+      "pinyin": "kāifā",
+      "meaningVi": "Phát triển mẫu mới",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 开 (kāi) - Buổi 3",
+      "example": null
+    },
+    {
+      "simplified": "来料",
+      "pinyin": "láiliào",
+      "meaningVi": "Nguyên liệu đầu vào",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 料 (liào) - Buổi 4",
+      "example": null
+    },
+    {
+      "simplified": "发料",
+      "pinyin": "fāliào",
+      "meaningVi": "Phát liệu cho xưởng",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 料 (liào) - Buổi 4",
+      "example": null
+    },
+    {
+      "simplified": "待料",
+      "pinyin": "dàiliào",
+      "meaningVi": "Chờ liệu, thiếu vật tư",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 料 (liào) - Buổi 4",
+      "example": null
+    },
+    {
+      "simplified": "补料",
+      "pinyin": "bǔliào",
+      "meaningVi": "Bù liệu thiếu hụt",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 料 (liào) - Buổi 4",
+      "example": null
+    },
+    {
+      "simplified": "退料",
+      "pinyin": "tuìliào",
+      "meaningVi": "Trả liệu thừa về kho",
+      "hskLevel": "HSK2",
+      "notes": "Chữ gốc 料 (liào) - Buổi 4",
+      "example": null
+    },
+    {
+      "simplified": "料号",
+      "pinyin": "liàohào",
+      "meaningVi": "Mã vật liệu (Part Number)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "这个料号跟 BOM 单对不上。",
+        "pinyinText": "Zhège liàohào gēn BOM dān duì bù shàng.",
+        "meaningVi": "Mã liệu này không khớp với bảng BOM."
+      }
+    },
+    {
+      "simplified": "料卷",
+      "pinyin": "liàojuǎn",
+      "meaningVi": "Cuộn liệu (Liệu cuộn SMT)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "散料/爆料",
+      "pinyin": "sǎnliào/bàoliào",
+      "meaningVi": "Liệu rơi / Liệu lẻ",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "备料",
+      "pinyin": "bèiliào",
+      "meaningVi": "Chuẩn bị liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "领料",
+      "pinyin": "lǐngliào",
+      "meaningVi": "Lấy liệu / Nhận liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "5 号机缺料了，快点去领料！",
+        "pinyinText": "Wǔ hào jī quēliào le, kuài diǎn qù lǐngliào!",
+        "meaningVi": "Máy số 5 thiếu liệu rồi, mau đi lấy liệu!"
+      }
+    },
+    {
+      "simplified": "缺料",
+      "pinyin": "quēliào",
+      "meaningVi": "Thiếu liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "5 号机缺料了，快点去领料！",
+        "pinyinText": "Wǔ hào jī quēliào le, kuài diǎn qù lǐngliào!",
+        "meaningVi": "Máy số 5 thiếu liệu rồi, mau đi lấy liệu!"
+      }
+    },
+    {
+      "simplified": "错料",
+      "pinyin": "cuòliào",
+      "meaningVi": "Sai liệu / Nhầm liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "拿错料会导致整批报废。",
+        "pinyinText": "Ná cuò liào huì dǎozhì zhěng pī bàofèi.",
+        "meaningVi": "Lấy nhầm liệu sẽ dẫn đến phế bỏ cả lô."
+      }
+    },
+    {
+      "simplified": "余料",
+      "pinyin": "yúliào",
+      "meaningVi": "Liệu thừa",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "损耗",
+      "pinyin": "sǔnhào",
+      "meaningVi": "Hao hụt",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "扫码",
+      "pinyin": "sǎomǎ",
+      "meaningVi": "Quét mã vạch (Scan)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "条形码",
+      "pinyin": "tiáoxíngmǎ",
+      "meaningVi": "Mã vạch (Barcode)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "标签",
+      "pinyin": "biāoqiān",
+      "meaningVi": "Tem nhãn (Label)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "扫描标签，确认是不是正确的料。",
+        "pinyinText": "Sǎomiáo biāoqiān, quèrèn shì bù shì zhèngquè de liào.",
+        "meaningVi": "Quét tem nhãn, xác nhận xem có đúng liệu không."
+      }
+    },
+    {
+      "simplified": "核对",
+      "pinyin": "héduì",
+      "meaningVi": "Đối chiếu / Check lại",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "贴片",
+      "pinyin": "tiēpiàn",
+      "meaningVi": "Dán linh kiện (SMT)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "站位",
+      "pinyin": "zhànwèi",
+      "meaningVi": "Vị trí cắm/dán liệu trên máy",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "接料",
+      "pinyin": "jiēliào",
+      "meaningVi": "Nối liệu (Nối cuộn SMT)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "这盘料快用完了，准备接料。",
+        "pinyinText": "Zhè pán liào kuài yòng wán le, zhǔnbèi jiēliào.",
+        "meaningVi": "Cuộn liệu này sắp hết rồi, chuẩn bị nối liệu."
+      }
+    },
+    {
+      "simplified": "接料带",
+      "pinyin": "jiēliàodài",
+      "meaningVi": "Băng keo nối liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "错发",
+      "pinyin": "cuòfā",
+      "meaningVi": "Phát nhầm / Phát sai",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "等待料",
+      "pinyin": "děngdàiliào",
+      "meaningVi": "Chờ liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "盘点",
+      "pinyin": "pándiǎn",
+      "meaningVi": "Kiểm kê tài sản/vật tư",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "损耗率",
+      "pinyin": "sǔnhàolǜ",
+      "meaningVi": "Tỷ lệ hao hụt",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "拆封",
+      "pinyin": "chāifēng",
+      "meaningVi": "Bóc tép / Bóc bao bì",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "拆封了的料要优先使用。",
+        "pinyinText": "Chāifēng le de liào yào yōuxiān shǐyòng.",
+        "meaningVi": "Liệu đã bóc bao bì rồi phải ưu tiên dùng trước."
+      }
+    },
+    {
+      "simplified": "防潮袋",
+      "pinyin": "fángcháodài",
+      "meaningVi": "Túi chống ẩm",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "IC 必须放在防潮袋里。",
+        "pinyinText": "IC bìxū fàng zài fángcháodài lǐ.",
+        "meaningVi": "Chip IC bắt buộc phải để trong túi chống ẩm."
+      }
+    },
+    {
+      "simplified": "换料",
+      "pinyin": "huànliào",
+      "meaningVi": "Đổi liệu / Thay liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "换料后一定要让 IPQC 确认。",
+        "pinyinText": "Huànliào hòu yīdìng yào ràng IPQC quèrèn.",
+        "meaningVi": "Sau khi đổi liệu nhất định phải bảo IPQC xác nhận."
+      }
+    },
+    {
+      "simplified": "混料",
+      "pinyin": "hùnliào",
+      "meaningVi": "Lẫn liệu / Trộn lẫn liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "溢料",
+      "pinyin": "yìliào",
+      "meaningVi": "Tràn liệu / Tràn keo",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "抛料",
+      "pinyin": "pāoliào",
+      "meaningVi": "Bắn liệu / Rơi liệu (SMT)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "抛料率太高，叫 ME 来检查飞达 (Feeder)。",
+        "pinyinText": "Pāoliào lǜ tài gāo, jiào ME lái jiǎnchá Feeder.",
+        "meaningVi": "Tỷ lệ bắn liệu cao quá, gọi ME qua kiểm tra Feeder."
+      }
+    },
+    {
+      "simplified": "在制品",
+      "pinyin": "zàizhìpǐn",
+      "meaningVi": "Hàng đang sản xuất (WIP)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "积压",
+      "pinyin": "jīyā",
+      "meaningVi": "Tồn đọng / Ùn tắc",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "产线 WIP 积压太多了，后段快点！",
+        "pinyinText": "Chǎnxiàn WIP jīyā tài duō le, hòuduàn kuài diǎn!",
+        "meaningVi": "WIP trên chuyền tồn đọng nhiều quá, đoạn sau nhanh lên!"
+      }
+    },
+    {
+      "simplified": "呆滞料",
+      "pinyin": "dāizhìliào",
+      "meaningVi": "Liệu ứ đọng / Chậm luân chuyển",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "特采",
+      "pinyin": "tècǎi",
+      "meaningVi": "Nhập đặc biệt (Special Accept)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "隔离",
+      "pinyin": "gélí",
+      "meaningVi": "Cách ly / Niêm phong",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "这两盘料混在一起了，赶紧隔离！",
+        "pinyinText": "Zhè liǎng pán liào hùn zài yīqǐ le, gǎnjǐn gélí!",
+        "meaningVi": "Hai cuộn liệu này bị lẫn vào nhau rồi, mau cách ly ngay!"
+      }
+    },
+    {
+      "simplified": "跟踪",
+      "pinyin": "gēnzōng",
+      "meaningVi": "Theo dõi / Tracing",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "批次",
+      "pinyin": "pīcì",
+      "meaningVi": "Lô hàng (Batch)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "确认",
+      "pinyin": "quèrèn",
+      "meaningVi": "Xác nhận",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "扫描标签，确认是不是正确的料。",
+        "pinyinText": "Sǎomiáo biāoqiān, quèrèn shì bù shì zhèngquè de liào.",
+        "meaningVi": "Quét tem nhãn, xác nhận xem có đúng liệu không."
+      }
+    },
+    {
+      "simplified": "换单",
+      "pinyin": "huàndān",
+      "meaningVi": "Đổi đơn hàng (Changeover)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "换单前必须清线，不能留上一单的料。",
+        "pinyinText": "Huàndān qián bìxū qīngxiàn, bùnéng liú shàng yī dān de liào.",
+        "meaningVi": "Trước khi chuyển đơn bắt buộc phải dọn sạch chuyền."
+      }
+    },
+    {
+      "simplified": "清线",
+      "pinyin": "qīngxiàn",
+      "meaningVi": "Dọn sạch chuyền / Xóa chuyền",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "换单前必须清线，不能留上一单的料。",
+        "pinyinText": "Huàndān qián bìxū qīngxiàn, bùnéng liú shàng yī dān de liào.",
+        "meaningVi": "Trước khi chuyển đơn bắt buộc phải dọn sạch chuyền."
+      }
+    },
+    {
+      "simplified": "防错",
+      "pinyin": "fángcuò",
+      "meaningVi": "Phòng lỗi (Poka-Yoke)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "追溯",
+      "pinyin": "zhuīsù",
+      "meaningVi": "Truy xuất nguồn gốc",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "错料影响了 50 板，全部要追溯。",
+        "pinyinText": "Cuòliào yǐngxiǎng le wǔshí bǎn, quánbù yào zhuīsù.",
+        "meaningVi": "Sai liệu ảnh hưởng 50 bo mạch, tất cả phải truy xuất lại."
+      }
+    },
+    {
+      "simplified": "样品",
+      "pinyin": "yàngpǐn",
+      "meaningVi": "Hàng mẫu (Sample)",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "领料单",
+      "pinyin": "lǐngliàodān",
+      "meaningVi": "Phiếu xuất/nhận nguyên liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "退料单",
+      "pinyin": "tuìliàodān",
+      "meaningVi": "Phiếu trả nguyên liệu",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "校验",
+      "pinyin": "jiàoyàn",
+      "meaningVi": "Hiệu chỉnh / Đối chiếu kiểm tra",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "停线",
+      "pinyin": "tíngxiàn",
+      "meaningVi": "Dừng chuyền",
+      "hskLevel": "HSK2",
+      "notes": "Buổi 4 (Công xưởng 97)",
+      "example": {
+        "chineseText": "产线等料停线 10 分钟了。",
+        "pinyinText": "Chǎnxiàn děngliào tíngxiàn shí fēnzhōng le.",
+        "meaningVi": "Chuyền chờ liệu dừng máy 10 phút rồi."
+      }
+    },
+    {
+      "simplified": "来料检验",
+      "pinyin": "láiliào jiǎnyàn",
+      "meaningVi": "Kiểm tra đầu vào (IQC)",
+      "hskLevel": "HSK3",
+      "notes": "Chữ gốc 检 (jiǎn) - Buổi 5",
+      "example": null
+    },
+    {
+      "simplified": "巡检",
+      "pinyin": "xúnjiǎn",
+      "meaningVi": "Kiểm tra tuần tra chuyền (IPQC)",
+      "hskLevel": "HSK3",
+      "notes": "Chữ gốc 检 (jiǎn) - Buổi 5",
+      "example": null
+    },
+    {
+      "simplified": "抽检",
+      "pinyin": "chōujiǎn",
+      "meaningVi": "Kiểm tra lấy mẫu ngẫu nhiên",
+      "hskLevel": "HSK3",
+      "notes": "Chữ gốc 检 (jiǎn) - Buổi 5",
+      "example": null
+    },
+    {
+      "simplified": "全检",
+      "pinyin": "quánjiǎn",
+      "meaningVi": "Kiểm tra toàn bộ 100%",
+      "hskLevel": "HSK3",
+      "notes": "Chữ gốc 检 (jiǎn) - Buổi 5",
+      "example": null
+    },
+    {
+      "simplified": "质量",
+      "pinyin": "zhìliàng",
+      "meaningVi": "Chất lượng",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "出现质量问题了。",
+        "pinyinText": "Chūxiàn zhìliàng wèntí le.",
+        "meaningVi": "Đã phát sinh vấn đề chất lượng."
+      }
+    },
+    {
+      "simplified": "不良",
+      "pinyin": "bùliáng",
+      "meaningVi": "Lỗi",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "有多少个不良品？",
+        "pinyinText": "Yǒu duōshǎo ge bùliángpǐn?",
+        "meaningVi": "Có bao nhiêu sản phẩm lỗi?"
+      }
+    },
+    {
+      "simplified": "良品",
+      "pinyin": "liángpǐn",
+      "meaningVi": "Hàng đạt (OK)",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "有多少个不良品？",
+        "pinyinText": "Yǒu duōshǎo ge bùliángpǐn?",
+        "meaningVi": "Có bao nhiêu sản phẩm lỗi?"
+      }
+    },
+    {
+      "simplified": "不良品",
+      "pinyin": "bùliángpǐn",
+      "meaningVi": "Hàng lỗi (NG)",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "有多少个不良品？",
+        "pinyinText": "Yǒu duōshǎo ge bùliángpǐn?",
+        "meaningVi": "Có bao nhiêu sản phẩm lỗi?"
+      }
+    },
+    {
+      "simplified": "异常",
+      "pinyin": "yìcháng",
+      "meaningVi": "Bất thường",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "异常问题已经立即处理并隔离了。",
+        "pinyinText": "Yìcháng wèntí yǐjīng lìjí chǔlǐ bìng gélí le.",
+        "meaningVi": "Vấn đề bất thường đã được xử lý và cách ly ngay lập tức."
+      }
+    },
+    {
+      "simplified": "原因",
+      "pinyin": "yuányīn",
+      "meaningVi": "Nguyên nhân",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "原因是什么？",
+        "pinyinText": "Yuányīn shì shénme?",
+        "meaningVi": "Nguyên nhân là gì?"
+      }
+    },
+    {
+      "simplified": "处理",
+      "pinyin": "chǔlǐ",
+      "meaningVi": "Xử lý",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "我马上处理。",
+        "pinyinText": "Wǒ mǎshàng chǔlǐ.",
+        "meaningVi": "Tôi xử lý ngay."
+      }
+    },
+    {
+      "simplified": "检查",
+      "pinyin": "jiǎnchá",
+      "meaningVi": "Kiểm tra",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "抛料率太高，叫 ME 来检查飞达 (Feeder)。",
+        "pinyinText": "Pāoliào lǜ tài gāo, jiào ME lái jiǎnchá Feeder.",
+        "meaningVi": "Tỷ lệ bắn liệu cao quá, gọi ME qua kiểm tra Feeder."
+      }
+    },
+    {
+      "simplified": "复查",
+      "pinyin": "fùchá",
+      "meaningVi": "Kiểm tra lại",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "改善",
+      "pinyin": "gǎishàn",
+      "meaningVi": "Cải thiện",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "问题已经处理好了，我们会继续改善。",
+        "pinyinText": "Wèntí yǐjīng chǔlǐ hǎo le, wǒmen huì jìxù gǎishàn.",
+        "meaningVi": "Vấn đề đã xử lý xong, chúng tôi sẽ tiếp tục cải thiện."
+      }
+    },
+    {
+      "simplified": "报告",
+      "pinyin": "bàogào",
+      "meaningVi": "Báo cáo",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": {
+        "chineseText": "报告主管，B 线因为错料停线 15 分钟。",
+        "pinyinText": "Bàogào zhǔguǎn, B xiàn yīnwèi cuòliào tíngxiàn shíwǔ fēnzhōng.",
+        "meaningVi": "Báo cáo chủ quản, chuyền B vì sai liệu nên dừng chuyền 15 phút."
+      }
+    },
+    {
+      "simplified": "停止",
+      "pinyin": "tíngzhǐ",
+      "meaningVi": "Dừng",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 5 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "管理",
+      "pinyin": "guǎnlǐ",
+      "meaningVi": "Quản lý",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 6 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "指挥",
+      "pinyin": "zhǐhuī",
+      "meaningVi": "Chỉ huy",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 6 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "讲解",
+      "pinyin": "jiǎngjiě",
+      "meaningVi": "Giải thích",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 6 (Công xưởng 97)",
+      "example": null
+    },
+    {
+      "simplified": "执行",
+      "pinyin": "zhíxíng",
+      "meaningVi": "Thực hiện",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 6 (Công xưởng 97)",
+      "example": {
+        "chineseText": "全体员工都严格执行安全规定。",
+        "pinyinText": "Quántǐ yuángōng dōu yángé zhíxíng ānquán guīdìng.",
+        "meaningVi": "Toàn thể nhân viên đều nghiêm túc thực hiện quy định an toàn."
+      }
+    },
+    {
+      "simplified": "规定",
+      "pinyin": "guīdìng",
+      "meaningVi": "Quy định",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 6 (Công xưởng 97)",
+      "example": {
+        "chineseText": "全体员工都严格执行安全规定。",
+        "pinyinText": "Quántǐ yuángōng dōu yángé zhíxíng ānquán guīdìng.",
+        "meaningVi": "Toàn thể nhân viên đều nghiêm túc thực hiện quy định an toàn."
+      }
+    },
+    {
+      "simplified": "安全",
+      "pinyin": "ānquán",
+      "meaningVi": "An toàn",
+      "hskLevel": "HSK3",
+      "notes": "Buổi 6 (Công xưởng 97)",
+      "example": {
+        "chineseText": "全体员工都严格执行安全规定。",
+        "pinyinText": "Quántǐ yuángōng dōu yángé zhíxíng ānquán guīdìng.",
+        "meaningVi": "Toàn thể nhân viên đều nghiêm túc thực hiện quy định an toàn."
+      }
+    }
+  ],
+  "sentences": [
+    {
+      "chineseText": "快一点！",
+      "pinyinText": "Kuài yìdiǎn!",
+      "meaningVi": "Nhanh lên!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "慢一点！",
+      "pinyinText": "Màn yìdiǎn!",
+      "meaningVi": "Chậm lại một chút!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "等一下！",
+      "pinyinText": "Děng yíxià!",
+      "meaningVi": "Đợi một chút!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "过来一下！",
+      "pinyinText": "Guòlái yíxià!",
+      "meaningVi": "Qua đây một chút!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "先不要动！",
+      "pinyinText": "Xiān bú yào dòng!",
+      "meaningVi": "Trước tiên đừng di chuyển!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "听我安排！",
+      "pinyinText": "Tīng wǒ ānpái!",
+      "meaningVi": "Nghe theo sự sắp xếp của tôi!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "明白了吗？",
+      "pinyinText": "Míngbai le ma?",
+      "meaningVi": "Đã hiểu chưa?",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "知道了！没问题！",
+      "pinyinText": "Zhīdào le! Méi wèntí!",
+      "meaningVi": "Biết rồi! Không vấn đề gì!",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "我马上处理。",
+      "pinyinText": "Wǒ mǎshàng chǔlǐ.",
+      "meaningVi": "Tôi xử lý ngay.",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "请再说一次。",
+      "pinyinText": "Qǐng zài shuō yí cì.",
+      "meaningVi": "Hãy nói lại một lần nữa.",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "请说慢一点。",
+      "pinyinText": "Qǐng shuō màn yìdiǎn.",
+      "meaningVi": "Hãy nói chậm hơn một chút.",
+      "hskLevel": "HSK1"
+    },
+    {
+      "chineseText": "大家集合开早会，现在开始点名。",
+      "pinyinText": "Dàjiā jíhé kāi zǎohuì, xiànzài kāishǐ diǎnmíng.",
+      "meaningVi": "Mọi người tập hợp họp đầu giờ, bây giờ bắt đầu điểm danh.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "今天出勤三十人，两人请假，一人迟到。",
+      "pinyinText": "Jīntiān chūqín sānshí rén, liǎng rén qǐngjià, yì rén chídào.",
+      "meaningVi": "Hôm nay đi làm 30 người, 2 người xin nghỉ phép, 1 người đi muộn.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "我们线人力不够，请派两个人来支援。",
+      "pinyinText": "Wǒmen xiàn rénlì búgòu, qǐng pài liǎng gè rén lái zhīyuán.",
+      "meaningVi": "Chuyền chúng tôi không đủ nhân lực, xin cử 2 người sang chi viện.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "领班统计一下今晚的加班人数。",
+      "pinyinText": "Lǐngbān tǒngjì yíxià jīnwǎn de jiābān rénshù.",
+      "meaningVi": "Chuyền trưởng thống kê lại số người tăng ca tối nay nhé.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "这个料号跟 BOM 单对不上。",
+      "pinyinText": "Zhège liàohào gēn BOM dān duì bù shàng.",
+      "meaningVi": "Mã liệu này không khớp với bảng BOM.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "扫描标签，确认是不是正确的料。",
+      "pinyinText": "Sǎomiáo biāoqiān, quèrèn shì bù shì zhèngquè de liào.",
+      "meaningVi": "Quét tem nhãn, xác nhận xem có đúng liệu không.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "拿错料会导致整批报废。",
+      "pinyinText": "Ná cuò liào huì dǎozhì zhěng pī bàofèi.",
+      "meaningVi": "Lấy nhầm liệu sẽ dẫn đến phế bỏ cả lô.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "5 号机缺料了，快点去领料！",
+      "pinyinText": "Wǔ hào jī quēliào le, kuài diǎn qù lǐngliào!",
+      "meaningVi": "Máy số 5 thiếu liệu rồi, mau đi lấy liệu!",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "产线等料停线 10 分钟了。",
+      "pinyinText": "Chǎnxiàn děngliào tíngxiàn shí fēnzhōng le.",
+      "meaningVi": "Chuyền chờ liệu dừng máy 10 phút rồi.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "这盘料快用完了，准备接料。",
+      "pinyinText": "Zhè pán liào kuài yòng wán le, zhǔnbèi jiēliào.",
+      "meaningVi": "Cuộn liệu này sắp hết rồi, chuẩn bị nối liệu.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "接料错位了，机器报警了。",
+      "pinyinText": "Jiēliào cuòwèi le, jīqì bàojǐng le.",
+      "meaningVi": "Nối liệu bị lệch vị trí rồi, máy báo động rồi.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "IC 必须放在防潮袋里。",
+      "pinyinText": "IC bìxū fàng zài fángcháodài lǐ.",
+      "meaningVi": "Chip IC bắt buộc phải để trong túi chống ẩm.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "拆封了的料要优先使用。",
+      "pinyinText": "Chāifēng le de liào yào yōuxiān shǐyòng.",
+      "meaningVi": "Liệu đã bóc bao bì rồi phải ưu tiên dùng trước.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "换料后一定要让 IPQC 确认。",
+      "pinyinText": "Huànliào hòu yīdìng yào ràng IPQC quèrèn.",
+      "meaningVi": "Sau khi đổi liệu nhất định phải bảo IPQC xác nhận.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "这两盘料混在一起了，赶紧隔离！",
+      "pinyinText": "Zhè liǎng pán liào hùn zài yīqǐ le, gǎnjǐn gélí!",
+      "meaningVi": "Hai cuộn liệu này bị lẫn vào nhau rồi, mau cách ly ngay!",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "发现上错料，立刻按停线按钮。",
+      "pinyinText": "Fāxiàn shàng cuò liào, lìkè àn tíngxiàn ànniǔ.",
+      "meaningVi": "Phát hiện lắp sai liệu, bấm nút dừng chuyền ngay lập tức.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "错料影响了 50 板，全部要追溯。",
+      "pinyinText": "Cuòliào yǐngxiǎng le wǔshí bǎn, quánbù yào zhuīsù.",
+      "meaningVi": "Sai liệu ảnh hưởng 50 bo mạch, tất cả phải truy xuất lại.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "产线 WIP 积压太多了，后段快点！",
+      "pinyinText": "Chǎnxiàn WIP jīyā tài duō le, hòuduàn kuài diǎn!",
+      "meaningVi": "WIP trên chuyền tồn đọng nhiều quá, đoạn sau nhanh lên!",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "换单前必须清线，不能留上一单的料。",
+      "pinyinText": "Huàndān qián bìxū qīngxiàn, bùnéng liú shàng yī dān de liào.",
+      "meaningVi": "Trước khi chuyển đơn bắt buộc phải dọn sạch chuyền.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "抛料率太高，叫 ME 来检查飞达 (Feeder)。",
+      "pinyinText": "Pāoliào lǜ tài gāo, jiào ME lái jiǎnchá Feeder.",
+      "meaningVi": "Tỷ lệ bắn liệu cao quá, gọi ME qua kiểm tra Feeder.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "报告主管，B 线因为错料停线 15 分钟。",
+      "pinyinText": "Bàogào zhǔguǎn, B xiàn yīnwèi cuòliào tíngxiàn shíwǔ fēnzhōng.",
+      "meaningVi": "Báo cáo chủ quản, chuyền B vì sai liệu nên dừng chuyền 15 phút.",
+      "hskLevel": "HSK2"
+    },
+    {
+      "chineseText": "出现质量问题了。",
+      "pinyinText": "Chūxiàn zhìliàng wèntí le.",
+      "meaningVi": "Đã phát sinh vấn đề chất lượng.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "发现了NG产品。",
+      "pinyinText": "Fāxiàn le NG chǎnpǐn.",
+      "meaningVi": "Đã phát hiện sản phẩm NG.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "有多少个不良品？",
+      "pinyinText": "Yǒu duōshǎo ge bùliángpǐn?",
+      "meaningVi": "Có bao nhiêu sản phẩm lỗi?",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "原因是什么？",
+      "pinyinText": "Yuányīn shì shénme?",
+      "meaningVi": "Nguyên nhân là gì?",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "我们正在查找原因。",
+      "pinyinText": "Wǒmen zhèngzài cházhǎo yuányīn.",
+      "meaningVi": "Chúng tôi đang tìm nguyên nhân.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "请先隔离不良品。",
+      "pinyinText": "Qǐng xiān gélí bùliángpǐn.",
+      "meaningVi": "Vui lòng cách ly hàng lỗi trước.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "请通知质量部门。",
+      "pinyinText": "Qǐng tōngzhī zhìliàng bùmén.",
+      "meaningVi": "Vui lòng thông báo bộ phận chất lượng.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "问题已经处理好了，我们会继续改善。",
+      "pinyinText": "Wèntí yǐjīng chǔlǐ hǎo le, wǒmen huì jìxù gǎishàn.",
+      "meaningVi": "Vấn đề đã xử lý xong, chúng tôi sẽ tiếp tục cải thiện.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "今天的生产任务已经完成了。",
+      "pinyinText": "Jīntiān de shēngchǎn rènwu yǐjīng wánchéng le.",
+      "meaningVi": "Nhiệm vụ sản xuất hôm nay đã hoàn thành.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "我们已经安排好人员和物料。",
+      "pinyinText": "Wǒmen yǐjīng ānpái hǎo rényuán hé wùliào.",
+      "meaningVi": "Chúng tôi đã sắp xếp ổn thỏa nhân sự và vật liệu.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "异常问题已经立即处理并隔离了。",
+      "pinyinText": "Yìcháng wèntí yǐjīng lìjí chǔlǐ bìng gélí le.",
+      "meaningVi": "Vấn đề bất thường đã được xử lý và cách ly ngay lập tức.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "全体员工都严格执行安全规定。",
+      "pinyinText": "Quántǐ yuángōng dōu yángé zhíxíng ānquán guīdìng.",
+      "meaningVi": "Toàn thể nhân viên đều nghiêm túc thực hiện quy định an toàn.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "本班的产量和效率都达到标准了。",
+      "pinyinText": "Běn bān de chǎnliàng hé xiàolǜ dōu dádào biāozhǔn le.",
+      "meaningVi": "Sản lượng và hiệu suất của ca này đều đạt tiêu chuẩn.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "所有数据已经记录好，准备跟下一班交接。",
+      "pinyinText": "Suǒyǒu shùjù yǐjīng jìlù hǎo, zhǔnbèi gēn xià yī bān jiāojiē.",
+      "meaningVi": "Mọi số liệu đã được ghi chép xong, sẵn sàng bàn giao cho ca sau.",
+      "hskLevel": "HSK3"
+    },
+    {
+      "chineseText": "祝大家工作顺利！",
+      "pinyinText": "Zhù dàjiā gōngzuò shùnlì!",
+      "meaningVi": "Chúc các bạn công tác thuận lợi!",
+      "hskLevel": "HSK3"
+    }
+  ]
+}

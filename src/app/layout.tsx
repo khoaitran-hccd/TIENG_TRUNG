@@ -5,6 +5,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { Header } from "@/components/layout/header";
 import { BottomNav } from "@/components/layout/bottom-nav";
 import { AnalyticsService } from "@/server/services/analytics-service";
+import { getSessionFromCookies } from "@/lib/auth/session";
 
 export const metadata: Metadata = {
   title: "HANZIPATH — Học tiếng Trung từ con số 0 (A0 đến HSK 3)",
@@ -17,15 +18,18 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let profileName = "Người học";
+  let profileName = "Khách";
   let streak = 0;
+  const session = await getSessionFromCookies();
 
-  try {
-    const profile = await AnalyticsService.getOrCreateProfile();
-    profileName = profile.displayName;
-    streak = await AnalyticsService.calculateStreak(profile.id);
-  } catch (err) {
-    console.error("Lỗi khởi tạo profile trong layout:", err);
+  if (session) {
+    try {
+      const profile = await AnalyticsService.getOrCreateProfile();
+      profileName = profile.displayName;
+      streak = await AnalyticsService.calculateStreak(profile.id);
+    } catch (err) {
+      console.error("Lỗi khởi tạo profile trong layout:", err);
+    }
   }
 
   return (
@@ -38,15 +42,21 @@ export default async function RootLayout({
           disableTransitionOnChange
         >
           <div className="flex min-h-screen">
-            <Sidebar />
+            {session && <Sidebar />}
             <div className="flex-1 flex flex-col min-w-0 pb-16 lg:pb-0">
-              <Header displayName={profileName} streak={streak} />
+              <Header
+                displayName={profileName}
+                employeeId={session?.employeeId}
+                role={session?.role}
+                streak={streak}
+                isLoggedIn={Boolean(session)}
+              />
               <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
                 {children}
               </main>
             </div>
           </div>
-          <BottomNav />
+          {session && <BottomNav />}
         </ThemeProvider>
       </body>
     </html>

@@ -1,12 +1,69 @@
 import { cache } from "react";
 import prisma from "@/lib/db/prisma";
 import { getVietnamDateString } from "@/lib/utils";
+import { getSessionFromCookies } from "@/lib/auth/session";
 
-const getOrCreateProfileCached = cache(async () => {
+const getOrCreateProfileCached = cache(async (userId: string | null) => {
+  if (userId) {
+    let profile = await prisma.learnerProfile.findUnique({
+      where: { userId },
+      include: {
+        settings: true,
+        dailyGoal: true,
+        user: { select: { employeeId: true, role: true } },
+      },
+    });
+
+    if (!profile) {
+      const user = await prisma.user.findUnique({
+        where: { id: userId },
+        select: { employeeId: true },
+      });
+      const allowed = user
+        ? await prisma.allowedEmployee.findUnique({ where: { employeeId: user.employeeId } })
+        : null;
+
+      profile = await prisma.learnerProfile.create({
+        data: {
+          userId,
+          displayName: allowed?.fullName || (user ? `NV ${user.employeeId}` : "Người học"),
+          targetLevel: "HSK1",
+          settings: {
+            create: {
+              theme: "system",
+              chineseFontSize: "normal",
+              showPinyinDefault: true,
+              showMeaningDefault: true,
+              autoPlayAudio: true,
+              audioPlaybackRate: 1.0,
+            },
+          },
+          dailyGoal: {
+            create: {
+              targetMinutes: 15,
+              targetCardsReview: 20,
+              targetLessons: 1,
+            },
+          },
+        },
+        include: {
+          settings: true,
+          dailyGoal: true,
+          user: { select: { employeeId: true, role: true } },
+        },
+      });
+    }
+
+    return profile;
+  }
+
+  // Fallback khi chạy script nội bộ không có cookie
   let profile = await prisma.learnerProfile.findFirst({
+    where: { userId: null },
     include: {
       settings: true,
       dailyGoal: true,
+      user: { select: { employeeId: true, role: true } },
     },
   });
 
@@ -36,6 +93,7 @@ const getOrCreateProfileCached = cache(async () => {
       include: {
         settings: true,
         dailyGoal: true,
+        user: { select: { employeeId: true, role: true } },
       },
     });
   }
@@ -45,10 +103,11 @@ const getOrCreateProfileCached = cache(async () => {
 
 export class AnalyticsService {
   /**
-   * Lấy hoặc tạo LearnerProfile duy nhất cho người học cá nhân (được cache theo từng request)
+   * Lấy hoặc tạo LearnerProfile theo User đang đăng nhập (tách biệt lộ trình từng user)
    */
   static async getOrCreateProfile() {
-    return getOrCreateProfileCached();
+    const session = await getSessionFromCookies();
+    return getOrCreateProfileCached(session?.userId ?? null);
   }
 
   /**
