@@ -3,6 +3,51 @@
  * Chạy 100% trên trình duyệt mà không bắt buộc có API Key ngoài
  */
 
+const HANZI_REGEX = /[\u4e00-\u9fff]/;
+const LATIN_LOWER_OR_VI_REGEX = /[a-z\u00C0-\u024F\u1E00-\u1EFF]/;
+
+/**
+ * Trích xuất phần tiếng Trung thuần túy từ một đáp án bài tập để phát âm zh-CN.
+ * Trả về null nếu đáp án là tiếng Việt, chỉ có Pinyin, hoặc câu giải thích tiếng Việt có trích chữ Hán.
+ */
+export function extractChineseAnswerForTTS(text: string): string | null {
+  if (!text) return null;
+
+  const cleaned = text
+    .replace(/\s*\|\s*/g, "")
+    .replace(/\s*\([^)]*\)/g, "")
+    .replace(/\s*（[^）]*）/g, "")
+    .trim();
+
+  if (!HANZI_REGEX.test(cleaned)) return null;
+  if (LATIN_LOWER_OR_VI_REGEX.test(cleaned)) return null;
+
+  return cleaned;
+}
+
+/**
+ * Trích xuất câu/từ tiếng Trung từ đề bài hoặc ví dụ có kèm chữ tiếng Việt
+ * (ví dụ: "Nghe câu sau: '你好！我是老师。'" hoặc "爸爸 (bàba - bố)").
+ */
+export function extractChineseFromPromptForTTS(text: string): string | null {
+  if (!text) return null;
+
+  const quotedPatterns = [/「([^」]+)」/, /'([^']+)'/, /"([^"]+)"/];
+  for (const pattern of quotedPatterns) {
+    const match = text.match(pattern);
+    if (match?.[1] && HANZI_REGEX.test(match[1])) {
+      return match[1].trim();
+    }
+  }
+
+  const hanziRun = text.match(/[\u4e00-\u9fff][\u4e00-\u9fff\s，。？！、；：]*/);
+  if (hanziRun?.[0]) {
+    return hanziRun[0].trim();
+  }
+
+  return null;
+}
+
 export function isSpeechSynthesisSupported(): boolean {
   return typeof window !== "undefined" && "speechSynthesis" in window;
 }

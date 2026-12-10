@@ -16,5 +16,5 @@ export default async function LessonDetailPage({
     notFound();
   }
 
-  return <LessonPlayer lesson={lesson as any} />;
+  return <LessonPlayer key={lesson.code} lesson={lesson as any} />;
 }

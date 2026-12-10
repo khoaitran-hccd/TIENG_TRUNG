@@ -12,7 +12,7 @@ import {
   ArrowLeft,
   RotateCcw,
 } from "lucide-react";
-import { playMandarinTTS } from "@/lib/audio/speech";
+import { playMandarinTTS, extractChineseFromPromptForTTS } from "@/lib/audio/speech";
 import { submitExamAction } from "@/server/actions/exam-actions";
 import { cn } from "@/lib/utils";
 
@@ -250,7 +250,12 @@ export function ExamRunner({ exam }: ExamRunnerProps) {
             {/* Nút phát audio nếu có đề bài nghe */}
             {currentQ.promptText && currentQ.section === "LISTENING" && (
               <button
-                onClick={() => playMandarinTTS(currentQ.promptText!)}
+                onClick={() => {
+                  const chineseText = extractChineseFromPromptForTTS(currentQ.promptText || "");
+                  if (chineseText) {
+                    playMandarinTTS(chineseText, 0.85);
+                  }
+                }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-950 text-purple-700 dark:text-purple-300 hover:bg-purple-100 font-bold text-xs"
               >
                 <Volume2 className="w-4 h-4" /> Nghe lại âm thanh

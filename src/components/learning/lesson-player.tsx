@@ -17,7 +17,11 @@ import {
   RotateCcw,
   AlertTriangle,
 } from "lucide-react";
-import { playMandarinTTS } from "@/lib/audio/speech";
+import {
+  playMandarinTTS,
+  extractChineseAnswerForTTS,
+  extractChineseFromPromptForTTS,
+} from "@/lib/audio/speech";
 import { submitLessonProgressAction } from "@/server/actions/curriculum-actions";
 import { VocabMatchGame } from "./vocab-match-game";
 import { cn } from "@/lib/utils";
@@ -67,6 +71,12 @@ interface LessonPlayerDataProps {
     sections: LessonSectionData[];
     exercises: ExerciseData[];
     vocabularies: VocabularyData[];
+    nextLesson?: {
+      code: string;
+      title: string;
+      moduleTitle?: string;
+      levelCode?: string;
+    } | null;
   };
 }
 
@@ -107,7 +117,10 @@ export function LessonPlayer({ lesson }: LessonPlayerDataProps) {
 
     if (option.isCorrect) {
       setCombo((c) => c + 1);
-      playMandarinTTS(option.content.replace(/\s*\|\s*/g, ""));
+      const chineseAudioText = extractChineseAnswerForTTS(option.content);
+      if (chineseAudioText) {
+        playMandarinTTS(chineseAudioText);
+      }
     } else {
       setCombo(0);
     }
@@ -278,18 +291,33 @@ export function LessonPlayer({ lesson }: LessonPlayerDataProps) {
           </div>
         )}
 
-        <div className="flex flex-col sm:flex-row gap-3 justify-center pt-4">
-          <Link
-            href="/curriculum"
-            className="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-bold text-sm text-slate-700 dark:text-slate-200"
-          >
-            Quay lại Lộ trình
-          </Link>
+        <div className="flex flex-col sm:flex-row flex-wrap gap-3 justify-center pt-4">
+          {lesson.nextLesson && (
+            <Link
+              href={`/lessons/${lesson.nextLesson.code}`}
+              data-testid="next-lesson-btn"
+              className="px-6 py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 font-bold text-sm text-white shadow-md shadow-brand-500/20 inline-flex items-center justify-center gap-2"
+            >
+              <span>Tiếp tục: {lesson.nextLesson.title}</span>
+              <ArrowRight className="w-4 h-4 shrink-0" />
+            </Link>
+          )}
           <Link
             href="/flashcards"
-            className="px-6 py-3 rounded-2xl bg-brand-500 hover:bg-brand-600 font-bold text-sm text-white shadow-md shadow-brand-500/20"
+            className={cn(
+              "px-6 py-3 rounded-2xl font-bold text-sm inline-flex items-center justify-center gap-2",
+              lesson.nextLesson
+                ? "bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:hover:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                : "bg-brand-500 hover:bg-brand-600 text-white shadow-md shadow-brand-500/20"
+            )}
           >
             Ôn luyện với Flashcards
+          </Link>
+          <Link
+            href="/curriculum"
+            className="px-6 py-3 rounded-2xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 font-bold text-sm text-slate-700 dark:text-slate-200 inline-flex items-center justify-center"
+          >
+            Quay lại Lộ trình
           </Link>
         </div>
       </div>
@@ -380,6 +408,13 @@ export function LessonPlayer({ lesson }: LessonPlayerDataProps) {
               </h3>
             </div>
 
+            {/* Intro paragraph (nếu có mô tả dẫn nhập) */}
+            {sectionContent.intro && (
+              <p className="p-4 rounded-2xl bg-brand-50/60 dark:bg-brand-950/30 border border-brand-200/70 dark:border-brand-900/60 text-sm leading-relaxed text-slate-700 dark:text-slate-200">
+                {sectionContent.intro}
+              </p>
+            )}
+
             {/* Slides / Paragraphs */}
             {sectionContent.slides && (
               <div className="space-y-6">
@@ -451,8 +486,16 @@ export function LessonPlayer({ lesson }: LessonPlayerDataProps) {
                         <span className="text-xs text-slate-400">{sg.ipa}</span>
                       </div>
                       <button
-                        onClick={() => playMandarinTTS(sg.symbol)}
+                        onClick={() => {
+                          const chineseSample = extractChineseFromPromptForTTS(
+                            sg.exampleWord || ""
+                          );
+                          if (chineseSample) {
+                            playMandarinTTS(chineseSample, 0.85);
+                          }
+                        }}
                         className="p-2 rounded-lg bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:text-brand-500 shadow-sm"
+                        title="Nghe phát âm từ ví dụ"
                       >
                         <Volume2 className="w-4 h-4" />
                       </button>
@@ -487,6 +530,178 @@ export function LessonPlayer({ lesson }: LessonPlayerDataProps) {
                     <h5 className="font-bold text-sm text-slate-900 dark:text-white">{t.name}</h5>
                     <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                       {t.desc}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Basic Strokes (Module A0.6 - 永字八法) */}
+            {sectionContent.strokes && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {sectionContent.strokes.map((stroke: any, idx: number) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-start gap-3"
+                  >
+                    <span className="w-7 h-7 rounded-lg bg-brand-100 dark:bg-brand-950 text-brand-700 dark:text-brand-300 font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">
+                      {idx + 1}
+                    </span>
+                    <div className="space-y-1">
+                      <h5 className="font-bold text-sm text-slate-900 dark:text-white">
+                        {stroke.name}
+                      </h5>
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                        {stroke.desc}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Stroke Order Rules (Module A0.6) */}
+            {sectionContent.rules && (
+              <div className="space-y-2.5">
+                {sectionContent.rules.map((ruleText: string, idx: number) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-start gap-3"
+                  >
+                    <Sparkles className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
+                    <p className="text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                      {ruleText}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Tone Sandhi / Single Rule + Example + Additional Rules (Module A0.4) */}
+            {(sectionContent.rule || sectionContent.example || sectionContent.additionalRules) && (
+              <div className="space-y-4">
+                {sectionContent.rule && (
+                  <div className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60 text-amber-900 dark:text-amber-200 font-bold text-sm leading-relaxed">
+                    {sectionContent.rule}
+                  </div>
+                )}
+                {sectionContent.example && (
+                  <div className="p-4 rounded-2xl bg-teal-50 dark:bg-teal-950/30 border border-teal-200 dark:border-teal-900/60 text-sm text-teal-900 dark:text-teal-200 leading-relaxed">
+                    <span className="font-bold block text-xs uppercase tracking-wider text-teal-600 dark:text-teal-400 mb-1">
+                      Ví dụ minh họa
+                    </span>
+                    {sectionContent.example}
+                  </div>
+                )}
+                {sectionContent.additionalRules && (
+                  <div className="space-y-2">
+                    <h5 className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Quy tắc biến điệu mở rộng
+                    </h5>
+                    {sectionContent.additionalRules.map((item: string, idx: number) => (
+                      <div
+                        key={idx}
+                        className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed flex items-start gap-2.5"
+                      >
+                        <CheckCircle2 className="w-4 h-4 text-brand-500 shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Grammar Point + Usage (HSK1.01) */}
+            {(sectionContent.point || sectionContent.usage) && (
+              <div className="space-y-3">
+                {sectionContent.point && (
+                  <div className="p-4 rounded-2xl bg-brand-50/70 dark:bg-brand-950/30 border border-brand-200 dark:border-brand-900/60 text-sm text-slate-800 dark:text-slate-100 leading-relaxed">
+                    <span className="font-bold block text-xs uppercase tracking-wider text-brand-600 dark:text-brand-400 mb-1">
+                      Điểm ngữ pháp trọng tâm
+                    </span>
+                    {sectionContent.point}
+                  </div>
+                )}
+                {sectionContent.usage && (
+                  <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 text-sm text-slate-700 dark:text-slate-200 leading-relaxed">
+                    <span className="font-bold block text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+                      Cách sử dụng
+                    </span>
+                    {sectionContent.usage}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Grammar Formula + Negation + Examples (HSK1.02) */}
+            {(sectionContent.formula || sectionContent.negation || sectionContent.examples) && (
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {sectionContent.formula && (
+                    <div className="p-4 rounded-2xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 space-y-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                        Thể khẳng định
+                      </span>
+                      <p className="text-base font-bold text-emerald-900 dark:text-emerald-100">
+                        {sectionContent.formula}
+                      </p>
+                    </div>
+                  )}
+                  {sectionContent.negation && (
+                    <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 space-y-1">
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
+                        Thể phủ định
+                      </span>
+                      <p className="text-base font-bold text-rose-900 dark:text-rose-100">
+                        {sectionContent.negation}
+                      </p>
+                    </div>
+                  )}
+                </div>
+                {sectionContent.examples && (
+                  <div className="space-y-2.5">
+                    <h5 className="font-bold text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                      Câu ví dụ
+                    </h5>
+                    {sectionContent.examples.map((ex: string, idx: number) => {
+                      const chinesePart = extractChineseFromPromptForTTS(ex);
+                      return (
+                        <div
+                          key={idx}
+                          className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/60 flex items-center justify-between gap-3"
+                        >
+                          <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                            {ex}
+                          </p>
+                          {chinesePart && (
+                            <button
+                              onClick={() => playMandarinTTS(chinesePart, 0.85)}
+                              className="p-2 rounded-xl bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-200 hover:text-brand-500 shadow-sm shrink-0"
+                              title="Nghe phát âm ví dụ"
+                            >
+                              <Volume2 className="w-4 h-4" />
+                            </button>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* Takeaways / Summary (Module A0.1) */}
+            {sectionContent.takeaways && (
+              <div className="space-y-3">
+                {sectionContent.takeaways.map((item: string, idx: number) => (
+                  <div
+                    key={idx}
+                    className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-900/60 flex items-start gap-3"
+                  >
+                    <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <p className="text-sm text-slate-800 dark:text-slate-200 leading-relaxed">
+                      {item}
                     </p>
                   </div>
                 ))}
@@ -616,9 +831,10 @@ export function LessonPlayer({ lesson }: LessonPlayerDataProps) {
                 {currentExercise.exerciseType === "LISTENING_CHOICE" && (
                   <button
                     onClick={() => {
-                      const match = currentExercise.prompt.match(/「([^」]+)」/) || currentExercise.prompt.match(/[\u4e00-\u9fff，。？！、]+/);
-                      const textToSpeak = match ? (match[1] || match[0]) : currentExercise.prompt;
-                      playMandarinTTS(textToSpeak, 0.85);
+                      const textToSpeak = extractChineseFromPromptForTTS(currentExercise.prompt);
+                      if (textToSpeak) {
+                        playMandarinTTS(textToSpeak, 0.85);
+                      }
                     }}
                     className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm flex items-center gap-1.5 shrink-0 w-fit"
                   >
